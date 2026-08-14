@@ -101,7 +101,7 @@ function CongruenceSandbox() {
                   : "border-zinc-300 dark:border-zinc-700 hover:border-pink-400"
               }`}
             >
-              {mirror ? "🪞 镜像：开" : "🪞 镜像：关"}
+              {mirror ? " 镜像：开" : " 镜像：关"}
             </button>
             <button
               onClick={play}
@@ -111,7 +111,7 @@ function CongruenceSandbox() {
               {playing ? "旋转中…" : "▶ 播放旋转过程"}
             </button>
             <span className="text-xs text-zinc-500 ml-auto">
-              形状与大小：始终没变 ✔（全等）
+              形状与大小：始终没变 （全等）
             </span>
           </div>
         </>
@@ -216,7 +216,7 @@ function SimilaritySandbox() {
 export default function GeometricTransform() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           小学时你判断两个图形「一样不一样」，靠的是眼睛。但眼睛会骗人：一个图形转了个角度、翻了个面，
           看起来就「变了」。数学的办法是<b>把图形动起来</b>——如果能通过平移、旋转、翻转把一个图形
@@ -228,7 +228,7 @@ export default function GeometricTransform() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：搬得动，就是全等">
+      <Section title="核心沙盒：搬得动，就是全等">
         <p>
           下面这个 L 形，半透明的留在原地当「底片」。拖动滑块把实心的那个<b>平移</b>（dx、dy）、
           <b>旋转</b>，或点开<b>镜像</b>把它翻个面。注意看：不管你怎么折腾，
@@ -241,7 +241,7 @@ export default function GeometricTransform() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           平移、旋转、翻转（轴对称）有个共同的名字：<b>刚体变换</b>——「刚」就是硬邦邦、不变形。
           它们只改变图形<b>在哪、朝哪</b>，绝不改变图形<b>是什么</b>：
@@ -255,7 +255,7 @@ export default function GeometricTransform() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：缩放与相似">
+      <Section title="动手操作：缩放与相似">
         <p>
           现在允许图形<b>放大缩小</b>：每条边都乘同一个倍数 <TeX math="k" />，形状不变、大小改变，
           这就是<b>相似</b>。重点盯着下面的<b>面积倍数</b>——它和边长倍数<b>不一样</b>！
@@ -268,7 +268,7 @@ export default function GeometricTransform() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="把一个图形先旋转 90°，再平移 5 格，它和原图形还全等吗？"
           hint="想想「搬运」：两次搬运连起来，还是一次搬运吗？"
@@ -286,7 +286,7 @@ export default function GeometricTransform() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「相似比是 k，面积也是 k 倍」">
           反例就在沙盒里：k = 2 时，3×2 的矩形变成 6×4，面积从 6 变成 24，是 <b>4 倍</b>不是 2 倍。
           面积是「长 × 宽」，两个方向<b>各</b>放大 k 倍，所以面积是 <TeX math="k^2" /> 倍。
@@ -299,7 +299,7 @@ export default function GeometricTransform() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -322,7 +322,7 @@ export default function GeometricTransform() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           往回看，小学的「轴对称图形」就是翻转变换的特例：对称图形是<b>翻转后能和自己重合</b>的图形。
           往前看，高中会用坐标把变换写成公式，而到了大学线性代数，旋转、镜像、缩放统统变成

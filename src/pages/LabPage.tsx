@@ -21,7 +21,7 @@ export function LabPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 pb-24 pt-8">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold">🧪 {meta.title}</h1>
+        <h1 className="text-2xl font-bold">{meta.title}</h1>
         <Link
           to={`/concept/${meta.id}`}
           className="text-sm text-indigo-500 hover:underline"
@@ -40,7 +40,7 @@ export function LabPage() {
           <Body />
         </Suspense>
       ) : (
-        <div className="py-20 text-center text-zinc-500">内容建设中 🚧</div>
+        <div className="py-20 text-center text-zinc-500">内容建设中</div>
       )}
     </div>
   );

@@ -200,7 +200,7 @@ function SpanSandbox() {
               onClick={() => setShowCloud((s) => !s)}
               className="text-xs px-3 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 hover:bg-indigo-500/25 transition-colors"
             >
-              {showCloud ? "隐藏点云" : "✨ 撒点：显示张成"}
+              {showCloud ? "隐藏点云" : " 撒点：显示张成"}
             </button>
             <button
               onClick={makeCollinear}
@@ -236,7 +236,7 @@ function SpanSandbox() {
 export default function LinearCombination() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           上一页我们学会了向量的两种基本操作：<b>伸缩</b>（数乘）和<b>相加</b>。
           把它们合在一起用，就得到线性代数里出镜率最高的动作——
@@ -249,7 +249,7 @@ export default function LinearCombination() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：伸缩再相加">
+      <Section title="核心沙盒：伸缩再相加">
         <p>
           下面有两支箭 v（蓝紫）和 w（粉），系数 a、b 分别把它们伸缩成 av、bw（半透明），
           再首尾相接得到黄色的 <TeX math="a\vec{v}+b\vec{w}" />。
@@ -262,7 +262,7 @@ export default function LinearCombination() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           系数 (a, b) 就像两个<b>操纵杆</b>：a 控制沿 v 方向走多远，b 控制沿 w 方向走多远。
           只要 v 和 w 不指向同一条直线，这两个操纵杆就能把你送到平面上<b>任何一点</b>——
@@ -275,7 +275,7 @@ export default function LinearCombination() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：亲眼看见张成">
+      <Section title="动手操作：亲眼看见张成">
         <p>
           让 a、b 各自取遍一批网格值，把所有 <TeX math="a\vec{v}+b\vec{w}" /> 的落点撒出来。
           点「撒点」按钮看看可达范围，再点「把 w 变成 v 的倍数」——注意看点云的命运。
@@ -287,7 +287,7 @@ export default function LinearCombination() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="在平面里再加第三支箭 u，三支箭的张成会比两支更大吗？"
           hint="两支不共线的箭已经能到达平面上任何一点了，u 自己也是平面上的一点……"
@@ -306,7 +306,7 @@ export default function LinearCombination() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「两个向量的张成一定是整个平面」">
           得看它们是否共线。v=(2,1) 和 w=(-4,-2) 的任何组合
           <TeX math="\ a\vec{v}+b\vec{w}=(2a-4b)\,(1,\ 0.5)" />，
@@ -321,7 +321,7 @@ export default function LinearCombination() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -344,7 +344,7 @@ export default function LinearCombination() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           你刚刚玩过的「用系数 (a, b) 遥控一个点」，其实就是<b>坐标系的本质</b>：
           每个坐标都是一份线性组合的配方，v 和 w 就是一组「基」。

@@ -97,7 +97,7 @@ function AdditionSandbox() {
 export default function VectorEssence() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           物理里的力、速度，图形学里的位移，机器学习里的一条数据——它们的共同点是：
           <b>既有大小，又有方向</b>。只用一个数装不下这种信息，于是数学发明了向量。
@@ -108,7 +108,7 @@ export default function VectorEssence() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：向量 = 一支箭">
+      <Section title="核心沙盒：向量 = 一支箭">
         <p>
           下面是一个三维空间。黄色的箭就是向量{" "}
           <TeX math="\vec{v} = (x, y, z)" />
@@ -121,7 +121,7 @@ export default function VectorEssence() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           坐标 <TeX math="(x, y, z)" /> 不是向量本身，只是向量在这套坐标轴下的
           <b>「地址」</b>。换一套坐标轴，同一支箭的地址就变了——但箭还是那支箭。
@@ -133,7 +133,7 @@ export default function VectorEssence() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：向量加法">
+      <Section title="动手操作：向量加法">
         <p>
           两个向量相加，就是<b>两段位移接力</b>：先走完 a，再从 a 的终点出发走完 b。
           黄色的 a+b 是「一步到位」的捷径。
@@ -144,7 +144,7 @@ export default function VectorEssence() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="为什么向量加法满足交换律 a + b = b + a？能从图上看出来吗？"
           hint="把「先走 a 再走 b」和「先走 b 再走 a」两条路线都画出来，它们围出了什么图形？"
@@ -161,7 +161,7 @@ export default function VectorEssence() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「向量就是一列数字」">
           数字只是地址。GPS 坐标不是你家，只是告诉别人怎么找到你家。
           同一个向量在不同坐标系下有完全不同的数字表示——比如把坐标轴旋转 45°，
@@ -173,7 +173,7 @@ export default function VectorEssence() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -196,7 +196,7 @@ export default function VectorEssence() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           学会了「向量是箭」，下一步自然要问：<b>几支箭通过伸缩和相加，能到达空间的哪些地方？</b>
           这就是「线性组合与张成空间」——线性代数真正的第一块积木。

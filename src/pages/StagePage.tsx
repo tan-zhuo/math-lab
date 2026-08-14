@@ -4,6 +4,7 @@ import { conceptById, conceptsOfStage } from "../content/registry";
 import { useAppStore } from "../lib/store";
 import {
   STAGE_INFO,
+  SUBPATH_TITLES,
   statusOf,
   type ConceptMeta,
   type ConceptStatus,
@@ -22,11 +23,6 @@ const STATUS_BADGE: Record<ConceptStatus, { label: string; cls: string }> = {
     label: "已掌握",
     cls: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400",
   },
-};
-
-const SUBPATH_TITLES: Record<string, string> = {
-  "linear-algebra": "线性代数",
-  calculus: "微积分与分析",
 };
 
 export function StagePage({ stage }: { stage?: Stage }) {
@@ -55,10 +51,7 @@ export function StagePage({ stage }: { stage?: Stage }) {
   return (
     <div className="max-w-4xl mx-auto px-4 pb-24">
       <header className="pt-12 pb-8">
-        <h1 className="text-3xl font-bold flex items-center gap-3">
-          <span>{info.emoji}</span>
-          {info.title}
-        </h1>
+        <h1 className="text-3xl font-bold">{info.title}</h1>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">{info.subtitle}</p>
         <div className="mt-5 flex gap-2">
           {(

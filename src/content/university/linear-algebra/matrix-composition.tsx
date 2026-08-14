@@ -269,7 +269,7 @@ function OrderSandbox() {
 export default function MatrixComposition() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           图形要先旋转再拉伸，机器人手臂要一节接一节转动，神经网络要一层接一层变换——
           现实里的变换很少单独出现，总是<b>一棒接一棒</b>。
@@ -281,7 +281,7 @@ export default function MatrixComposition() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：三步看接力">
+      <Section title="核心沙盒：三步看接力">
         <p>
           选两棒变换，按「▶ 播放接力」：网格先从原样变形到 <b>A 作用后</b>，
           再从那里继续变形到 <b>B 作用后</b>。注意写法：先发生的 A 写在<b>右边</b>，
@@ -295,7 +295,7 @@ export default function MatrixComposition() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           怎么算 BA 才不用背口诀？还是那句话：<b>追踪基向量</b>。
           î 先被 A 送到 A 的第一列，这个新位置再被 B 变换一次，落点就是 BA 的第一列；
@@ -310,7 +310,7 @@ export default function MatrixComposition() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：交换顺序，结果不同">
+      <Section title="动手操作：交换顺序，结果不同">
         <p>
           同样两棒变换，左边「先 A 后 B」，右边「先 B 后 A」，同时播放。
           默认的例子：先旋转再剪切 vs 先剪切再旋转——盯住红绿箭头的最终落点。
@@ -322,7 +322,7 @@ export default function MatrixComposition() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="不动笔计算，先旋转 90° 再旋转 90°，合成矩阵是什么？"
           hint="两次各转 90°，合起来是一次转多少度的变换？î 最终指向哪里？"
@@ -343,7 +343,7 @@ export default function MatrixComposition() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「矩阵乘法和数字乘法一样，AB = BA」">
           数字乘法可交换，变换接力不行。反例就在沙盒里：旋转 45° 和水平剪切，
           先转再剪 与 先剪再转，最终网格完全不同。生活版反例：先穿袜子再穿鞋，
@@ -357,7 +357,7 @@ export default function MatrixComposition() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -381,7 +381,7 @@ export default function MatrixComposition() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           接力时你可能注意到：有的变换让网格「变大」，有的把它「压扁」。
           能不能给每个变换配一个数，量化它对面积做了什么？能——那就是<b>行列式</b>。

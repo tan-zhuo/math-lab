@@ -149,7 +149,7 @@ function HuntSandbox() {
           </div>
           {found ? (
             <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
-              🎯 找到了！Av 与 v 共线：Av ≈ {lambda.toFixed(1)}·v —— v 是特征向量，特征值 λ = {lambda.toFixed(1)}
+               找到了！Av 与 v 共线：Av ≈ {lambda.toFixed(1)}·v —— v 是特征向量，特征值 λ = {lambda.toFixed(1)}
             </p>
           ) : (
             <p className="text-sm text-zinc-500">
@@ -278,19 +278,19 @@ function PowerSandbox() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button onClick={() => (running ? stop() : run(30))} className={playBtn}>
-              {running ? "⏸ 暂停" : "▶ 反复施加 A"}
+              {running ? " 暂停" : "▶ 反复施加 A"}
             </button>
             <button onClick={() => !running && run(1)} className={presetBtn}>
               施加一次 ×A
             </button>
             <button onClick={randomize} className={presetBtn}>
-              🎲 随机初始向量
+               随机初始向量
             </button>
           </div>
           <p className="text-xs font-mono text-zinc-500">
             已施加 A 共 {steps} 次
             {toDom !== null
-              ? `　|　与主特征方向夹角 ${toDom.toFixed(1)}°${steps > 3 && toDom < 1 ? "　✅ 贴上了" : ""}`
+              ? `　|　与主特征方向夹角 ${toDom.toFixed(1)}°${steps > 3 && toDom < 1 ? "　 贴上了" : ""}`
               : "　|　没有实特征方向 —— 它永远在转圈"}
           </p>
         </>
@@ -316,7 +316,7 @@ function PowerSandbox() {
 export default function Eigen() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           上一页你看到：一个矩阵会把整张网格搅动起来——几乎每个向量都被拉长、压短，
           还被<b>扭到别的方向</b>。乱局之中有没有「定海神针」？
@@ -329,7 +329,7 @@ export default function Eigen() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：猎捕不转向的方向">
+      <Section title="核心沙盒：猎捕不转向的方向">
         <p>
           固定矩阵 <TeX math="A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}" />
           。粉色的 v 是一个单位向量，黄色的 Av 是它被 A 作用后的样子。
@@ -343,7 +343,7 @@ export default function Eigen() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           <TeX math="A\vec{v} = \lambda\vec{v}" /> 读出来就是一句话：
           <b>对 v 而言，矩阵 A 退化成了一个普通数字 λ</b>。
@@ -357,7 +357,7 @@ export default function Eigen() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：矩阵动物园与幂迭代">
+      <Section title="动手操作：矩阵动物园与幂迭代">
         <p>
           不是每个矩阵都这么慷慨。切换下面三枚矩阵，绿色虚线标出它们的特征方向：
           对称矩阵有<b>两条互相垂直</b>的；剪切矩阵只剩<b>一条</b>（x 轴）；
@@ -373,7 +373,7 @@ export default function Eigen() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="剪切矩阵 [[1,1],[0,1]] 为什么只有一条特征方向？其他方向差在哪？"
           hint="剪切把每条水平线沿自身滑动。x 轴上的向量动了吗？一个斜向上的向量呢？"
@@ -393,7 +393,7 @@ export default function Eigen() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「特征向量是被变换后完全不动的向量，长度也不变」">
           不动的要求太苛刻了。特征向量只承诺<b>不转向</b>，长度随便变：
           沙盒里 45° 方向的向量被拉长到 3 倍，依然是特征向量（λ=3）。
@@ -408,7 +408,7 @@ export default function Eigen() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -460,7 +460,7 @@ export default function Eigen() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           你已经握住了变换的骨架：在特征方向上，矩阵只是数字。下一步自然是把这件事用足——
           <b>换到以特征向量为基的坐标系里，矩阵就变成对角矩阵</b>，这就是对角化；

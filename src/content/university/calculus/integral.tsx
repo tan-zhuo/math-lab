@@ -331,7 +331,7 @@ function FtcSandbox() {
 export default function Integral() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           上一页你学会了「从位置求速度」——求导。现在把问题反过来：<b>只知道每一刻的速度，能把走过的路程攒回来吗？</b>
           如果速度恒定，一乘就完了。可速度在不停地变，「速度 × 时间」没法直接用。
@@ -342,7 +342,7 @@ export default function Integral() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：黎曼和——矩形大军的围剿">
+      <Section title="核心沙盒：黎曼和——矩形大军的围剿">
         <p>
           我们来算曲线在 <TeX math="[0, 4]" /> 上围出的面积。每个矩形以左端点的函数值为高。
           把 n 从 2 一路拖到 100，<b>盯着误差那一栏</b>。
@@ -354,7 +354,7 @@ export default function Integral() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           积分就是黎曼和在 n→∞ 时的极限：
         </p>
@@ -370,7 +370,7 @@ export default function Integral() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：微积分基本定理——本页的高潮">
+      <Section title="动手操作：微积分基本定理——本页的高潮">
         <p>
           现在做一件把整个微积分缝合起来的事。定义<b>累积面积函数</b>{" "}
           <TeX math="F(x)=\int_0^x f(t)\,\mathrm{d}t" />：上图着色区域随 x 增大而变化，下图把这笔「面积总账」画成曲线。
@@ -393,7 +393,7 @@ export default function Integral() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="n→∞ 时是无穷多个矩形相加，为什么加出来的不是无穷大，也不是 0？"
           hint="矩形个数在变多，但每个矩形的面积在变小。比一比这两个速度。"
@@ -412,7 +412,7 @@ export default function Integral() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「积分就是面积，所以永远是正的」">
           积分是<b>带符号的</b>面积。反例：<TeX math="\int_0^{2\pi}\sin x\,\mathrm{d}x = 0" />——上半周期攒的正面积
           被下半周期的负面积一分不剩地抵消，但那两块「看得见的面积」明明都存在。想要几何面积就取绝对值再积。
@@ -426,7 +426,7 @@ export default function Integral() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -477,7 +477,7 @@ export default function Integral() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           极限造出导数，导数的逆运算就是积分——微积分的主干到此合龙。往后每条路都从这里出发：
           <b>泰勒展开</b>用一串导数把函数拆成多项式；<b>微分方程</b>把「已知变化律，求原函数」变成整个物理学的语言；

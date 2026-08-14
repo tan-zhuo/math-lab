@@ -28,7 +28,7 @@ export function Quiz({
 
   return (
     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 my-3">
-      <p className="font-medium mb-3">✏️ {question}</p>
+      <p className="font-medium mb-3">{question}</p>
       <div className="space-y-2">
         {options.map((opt, i) => {
           const isPicked = picked === i;
@@ -48,7 +48,15 @@ export function Quiz({
               </span>
               {opt.text}
               {isPicked && (
-                <span className="ml-2">{opt.correct ? "✅" : "❌"}</span>
+                <span
+                  className={`ml-2 font-bold ${
+                    opt.correct
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-rose-600 dark:text-rose-400"
+                  }`}
+                >
+                  {opt.correct ? "✓ 对" : "✗ 不对"}
+                </span>
               )}
               {isPicked && opt.explain && (
                 <div className="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400">

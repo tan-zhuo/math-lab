@@ -46,7 +46,7 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/80 backdrop-blur">
         <nav className="max-w-5xl mx-auto px-4 h-14 flex items-center gap-1">
           <NavLink to="/" className="font-bold text-lg mr-4 shrink-0">
-            🧮 Math Lab
+            Math Lab
           </NavLink>
           <div className="flex gap-1 overflow-x-auto">
             {NAV.map((n) => (
@@ -71,21 +71,21 @@ export default function App() {
               className="px-3 py-1.5 rounded-lg text-sm text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
               title="搜索（快捷键 /）"
             >
-              🔍 <span className="hidden sm:inline">搜索</span>
+              搜索
             </button>
             <button
               onClick={toggleTheme}
-              className="px-2.5 py-1.5 rounded-lg text-sm hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+              className="px-2.5 py-1.5 rounded-lg text-sm text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
               title="切换主题"
             >
-              {theme === "dark" ? "☀️" : "🌙"}
+              {theme === "dark" ? "浅色" : "深色"}
             </button>
             <NavLink
               to="/settings"
-              className="px-2.5 py-1.5 rounded-lg text-sm hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+              className="px-2.5 py-1.5 rounded-lg text-sm text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
               title="设置"
             >
-              ⚙️
+              设置
             </NavLink>
           </div>
         </nav>

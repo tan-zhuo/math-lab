@@ -115,7 +115,7 @@ function SpinnerSandbox() {
             disabled={spinning}
             className="text-sm px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 disabled:opacity-40 transition-colors"
           >
-            ⏩ 快进：转 100 次
+             快进：转 100 次
           </button>
           <span className="text-sm text-zinc-500 dark:text-zinc-400 ml-auto font-mono tabular-nums">
             已转 {total} 次
@@ -240,7 +240,7 @@ function CoinSandbox() {
             onClick={() => flip(20)}
             className="text-sm px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 transition-colors"
           >
-            ⏩ 连抛 20 次
+             连抛 20 次
           </button>
           <span className="text-sm text-zinc-500 dark:text-zinc-400 ml-auto font-mono tabular-nums">
             共 {total} 次
@@ -303,7 +303,7 @@ function CoinSandbox() {
         {/* 「连 3 个正面之后」的账本 */}
         {afterTotal > 0 && (
           <p className="text-sm text-zinc-600 dark:text-zinc-300">
-            📒 账本：到目前为止，「连着 3 个及以上正面」之后的那一抛，出了正面 <b>{st.after.h}</b> 次、反面{" "}
+             账本：到目前为止，「连着 3 个及以上正面」之后的那一抛，出了正面 <b>{st.after.h}</b> 次、反面{" "}
             <b>{st.after.t}</b> 次。抛得越多，这两个数越接近——「该出反面了」并不存在。
           </p>
         )}
@@ -317,7 +317,7 @@ function CoinSandbox() {
 export default function ChanceIntro() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           明天会不会下雨？石头剪刀布谁会赢？转盘会停在哪个颜色？这些事没人能提前知道答案。
           但「不知道」不等于「没规律」——有些事情<b>更容易发生</b>，有些事情<b>很难发生</b>。
@@ -328,7 +328,7 @@ export default function ChanceIntro() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：转盘里的秘密">
+      <Section title="核心沙盒：转盘里的秘密">
         <p>
           这个转盘上，红色占了一半（<TeX math="\frac{1}{2}" />
           ），蓝色占三分之一（<TeX math="\frac{1}{3}" />
@@ -341,7 +341,7 @@ export default function ChanceIntro() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           转 5 次，可能红色一次都没出——就像抓一小把彩色糖豆，颜色全凭运气。
           但转 500 次，红色差不多就是一半——就像把整罐糖豆倒出来数，比例基本跑不掉。
@@ -355,7 +355,7 @@ export default function ChanceIntro() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：硬币有记性吗">
+      <Section title="动手操作：硬币有记性吗">
         <p>
           硬币正反两面一样大，所以正面的可能性是一半。现在做个实验：一直抛，
           等出现「连着好几个正面」的时候，停下来猜一猜——下一次是不是「该出反面」了？
@@ -366,7 +366,7 @@ export default function ChanceIntro() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="转 10 次，红色的占比可能离一半很远；转 1000 次却总是很接近一半。为什么次数多了反而『听话』？"
           hint="想想抓一小把糖豆和倒出一整罐糖豆的区别。"
@@ -386,7 +386,7 @@ export default function ChanceIntro() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「转了 3 次都是红色，下次肯定不是红色了！」">
           转盘没有记性。每一次转都是全新的开始，红色的机会永远是一半，跟前面转出过什么毫无关系。
           你可以在沙盒里验证：等出现连着 3 个红色（或者硬币连着 3 个正面），盯着「下一次」看——
@@ -400,7 +400,7 @@ export default function ChanceIntro() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question="转盘一半是红色。转 2 次，会怎样？"
           options={[
@@ -443,7 +443,7 @@ export default function ChanceIntro() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           今天你用眼睛看出了规律：<b>扇区多大，长远占比就多大</b>。到了初中，这个感觉会变成一个精确的数——
           概率。比如红色的概率写成 <TeX math="P(\text{红}) = \frac{1}{2}" />

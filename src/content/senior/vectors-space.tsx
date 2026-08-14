@@ -145,7 +145,7 @@ function TwoPointSandbox() {
 export default function VectorsSpace() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           立体几何常常变成「想象力比赛」：正方体里找异面直线的夹角，全靠在脑子里转积木，转错一步全盘皆输。
           有没有办法把「看空间」变成「算数字」？
@@ -156,7 +156,7 @@ export default function VectorsSpace() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：三个数钉住一个点">
+      <Section title="核心沙盒：三个数钉住一个点">
         <p>
           三根轴：x 红、y 绿、z 蓝。滑块控制点 P，细杆是「阶梯路径」——先沿红轴走 x，再沿绿轴走 y，
           再沿蓝轴走 z，就爬到了 P。黄色箭头 <TeX math="\overrightarrow{OP}" /> 是一步到位的捷径。
@@ -169,7 +169,7 @@ export default function VectorsSpace() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉：距离 = 勾股定理用两次">
+      <Section title="关键直觉：距离 = 勾股定理用两次">
         <p>
           空间距离公式 <TeX math="|OP|=\sqrt{x^2+y^2+z^2}" /> 看着像新公式，其实是老朋友出场两次：
         </p>
@@ -182,7 +182,7 @@ export default function VectorsSpace() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：从 P 到 Q 怎么走">
+      <Section title="动手操作：从 P 到 Q 怎么走">
         <p>
           再放一个点 Q。「从 P 走到 Q」这段位移就是向量 <TeX math="\overrightarrow{PQ} = Q - P" />：
           坐标逐个相减，得到每个方向该走多少。它的长度就是两点距离。
@@ -194,7 +194,7 @@ export default function VectorsSpace() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="为什么「Q − P」是从 P 指向 Q，而不是从 Q 指向 P？减法方向怎么记才不会错？"
           hint="位移的定义：终点减起点。验证一下 P + (Q − P) 等于什么？"
@@ -219,7 +219,7 @@ export default function VectorsSpace() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「三维距离是三个坐标差直接相加，或者随便把平面公式抄过来」">
           用点 (1, 1, 1) 检验：到原点的距离若按「相加」是 3，实际是 <TeX math="\sqrt{3}\approx 1.73" />——
           差得远。相加算的是「阶梯路径」的总路程（走折线），而距离是「一步到位」的直线。
@@ -233,7 +233,7 @@ export default function VectorsSpace() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -260,7 +260,7 @@ export default function VectorsSpace() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           你已经握住了三维世界的坐标钥匙。高中接下来会用<b>数量积</b>算空间角、用法向量处理平行与垂直——
           立体几何从此变成代数题。再往前，大学的线性代数会追问一个更深的问题：

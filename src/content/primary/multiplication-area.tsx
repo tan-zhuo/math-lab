@@ -33,7 +33,7 @@ function ArraySandbox() {
               }}
               className="text-sm px-3 py-1.5 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/25 transition-colors"
             >
-              🔄 交换：把矩形转 90°
+               交换：把矩形转 90°
             </button>
           </div>
         </>
@@ -148,7 +148,7 @@ function DistributiveSandbox() {
 export default function MultiplicationArea() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           教室里的座位、巧克力上的小格、瓷砖铺的地板——它们都是<b>一行一行、整整齐齐</b>排好的。
           要数清一共有多少，一个一个点太慢了！
@@ -159,7 +159,7 @@ export default function MultiplicationArea() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：搭一个方块阵">
+      <Section title="核心沙盒：搭一个方块阵">
         <p>
           <TeX math="3 \times 4" /> 的意思是「3 行，每行 4 个」。拖动滑块，注意看：
           方块阵永远是一个<b>长方形</b>，乘积就是它包含的方格总数——也就是这块长方形的
@@ -171,7 +171,7 @@ export default function MultiplicationArea() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           为什么 <TeX math="3 \times 4 = 4 \times 3" />？不用背！把长方形<b>转 90°</b>：
           「3 行 4 列」变成「4 行 3 列」，可它还是原来那块长方形，一个方格都没多没少。
@@ -183,7 +183,7 @@ export default function MultiplicationArea() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：一刀切出分配律">
+      <Section title="动手操作：一刀切出分配律">
         <p>
           大长方形可以<b>切成两块小的</b>：沿一条竖线切开，粉色一块 + 蓝色一块 = 整块。
           这就是分配律——听起来高深，看起来就是切蛋糕。
@@ -194,7 +194,7 @@ export default function MultiplicationArea() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="7×9 有点难记。能用切长方形的办法，把它变成两个简单乘法吗？"
           hint="9 离哪个整十数最近？切成 10 列再「去掉」1 列，或者切成 5 列加 4 列。"
@@ -213,7 +213,7 @@ export default function MultiplicationArea() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「乘法会让数变大」">
           不一定哦！5×1 = 5，一点没变大；5×0 = 0，直接清零了——0 行的方块阵就是空空的地板。
           乘法是「按行数复制」，复制 1 次还是原样，复制 0 次就什么都没有。
@@ -225,7 +225,7 @@ export default function MultiplicationArea() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question="教室里的座位有 5 行，每行 6 个，一共多少个座位？"
           options={[
@@ -248,7 +248,7 @@ export default function MultiplicationArea() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           「乘法是面积」这个眼光会一直陪着你：接下来<b>分数</b>要切的长条和披萨、
           初中<b>勾股定理</b>里三个正方形的面积游戏，甚至大学里矩阵的「面积缩放率」，

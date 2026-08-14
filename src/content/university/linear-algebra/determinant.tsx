@@ -254,7 +254,7 @@ function PresetSandbox() {
 export default function Determinant() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           上一页我们学会了：矩阵 = 空间变换。但每次都盯着整张网格看太累了——
           能不能用<b>一个数</b>给变换做个体检？比如：空间被放大了几倍？
@@ -267,7 +267,7 @@ export default function Determinant() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：盯住那个正方形">
+      <Section title="核心沙盒：盯住那个正方形">
         <p>
           虚线框是变换前由 î、ĵ 张成的<b>单位正方形</b>，面积正好是 1。
           变换后它变成一个平行四边形（两条边就是新的 î 和 ĵ），
@@ -282,7 +282,7 @@ export default function Determinant() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           为什么只量一个单位正方形就够了？因为线性变换对网格<b>一视同仁</b>：
           任何图形都可以用小方格拼出来（拼不严的边角用更小的方格逼近），
@@ -299,7 +299,7 @@ export default function Determinant() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：五类变换的体检报告">
+      <Section title="动手操作：五类变换的体检报告">
         <p>
           逐个点开五个预设，按「▶ 慢动作播放」，看每类变换的 det 各是多少。
         </p>
@@ -312,7 +312,7 @@ export default function Determinant() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="先做变换 A（det = 3），再做变换 B（det = 2），合成变换的 det 是多少？"
           hint="det 是面积缩放率。面积先被乘 3，再被乘 2……"
@@ -333,7 +333,7 @@ export default function Determinant() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「行列式是矩阵的大小/长度」">
           矩阵没有「长度」，行列式量的是<b>面积缩放率</b>，和矩阵里数字的大小可以完全脱钩。
           反例：剪切矩阵 [[1, 100], [0, 1]] 里有个 100，看起来「很大」，det 却只是 1×1 − 100×0 = 1
@@ -348,7 +348,7 @@ export default function Determinant() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question="某 2×2 矩阵的 det = 0，这意味着什么？"
           options={[
@@ -383,7 +383,7 @@ export default function Determinant() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           体检报告拿到了，下一个问题更有意思：变换把整张网格搅得天翻地覆时，
           有没有一些方向<b>纹丝不动</b>——变换前后始终躺在自己原来的直线上，只被伸缩了一下？

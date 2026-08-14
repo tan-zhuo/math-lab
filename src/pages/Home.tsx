@@ -66,7 +66,6 @@ export function Home() {
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="text-3xl mb-2">{info.emoji}</div>
                   <h2 className="text-xl font-bold">{info.title}</h2>
                   <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
                     {info.subtitle}
@@ -95,7 +94,7 @@ export function Home() {
       {/* 收藏的概念 */}
       {bookmarkedConcepts.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-lg font-bold mb-4">⭐ 我的收藏</h2>
+          <h2 className="text-lg font-bold mb-4">我的收藏</h2>
           <div className="flex flex-wrap gap-2">
             {bookmarkedConcepts.map((c) => (
               <Link
@@ -103,7 +102,10 @@ export function Home() {
                 to={`/concept/${c.id}`}
                 className="px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm hover:border-indigo-400 transition-colors"
               >
-                {STAGE_INFO[c.stage].emoji} {c.title}
+                <span className="text-zinc-400 mr-1.5">
+                  {STAGE_INFO[c.stage].title}
+                </span>
+                {c.title}
               </Link>
             ))}
           </div>
@@ -114,17 +116,14 @@ export function Home() {
       <section className="mt-16 grid sm:grid-cols-3 gap-4 text-sm">
         {[
           {
-            emoji: "👁️",
             title: "先看见，再计算",
             desc: "每个概念都有可以拖动的可视化。公式是最后一步，不是第一步。",
           },
           {
-            emoji: "🧗",
             title: "从小学一路爬到大学",
             desc: `${CONCEPTS.length} 个概念串成一条完整的直觉之路：数感 → 方程 → 函数 → 向量 → 微积分。`,
           },
           {
-            emoji: "🔒",
             title: "无需注册，数据在本地",
             desc: "打开即用。进度只存在你的浏览器里，分享链接给任何人都能直接玩。",
           },
@@ -133,7 +132,6 @@ export function Home() {
             key={f.title}
             className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5"
           >
-            <div className="text-2xl mb-2">{f.emoji}</div>
             <h3 className="font-bold mb-1">{f.title}</h3>
             <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {f.desc}

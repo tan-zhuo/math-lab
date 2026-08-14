@@ -36,30 +36,33 @@ export function statusOf(p: ConceptProgress | undefined): ConceptStatus {
 
 export const STAGE_INFO: Record<
   Stage,
-  { title: string; subtitle: string; color: string; emoji: string }
+  { title: string; subtitle: string; color: string }
 > = {
   primary: {
     title: "小学",
     subtitle: "数感、分数、图形与空间的第一直觉",
     color: "amber",
-    emoji: "🧮",
   },
   junior: {
     title: "初中",
     subtitle: "数轴、方程、函数与几何变换",
     color: "emerald",
-    emoji: "📐",
   },
   senior: {
     title: "高中",
     subtitle: "函数图像、三角、数列与极限萌芽",
     color: "sky",
-    emoji: "📈",
   },
   university: {
     title: "大学核心",
     subtitle: "线性代数、微积分、概率与优化直觉",
     color: "violet",
-    emoji: "🎓",
   },
+};
+
+/** 大学阶段子路径的显示名 */
+export const SUBPATH_TITLES: Record<string, string> = {
+  "linear-algebra": "线性代数",
+  calculus: "微积分与分析",
+  probability: "概率与随机",
 };

@@ -306,7 +306,7 @@ function ContourSandbox() {
                   : "border-emerald-400 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25"
               }`}
             >
-              {playing ? "⏹ 停止" : "▶ 梯度下降"}
+              {playing ? " 停止" : "▶ 梯度下降"}
             </button>
             <span className="text-xs text-zinc-500">
               小球反复执行 <TeX math="p \leftarrow p - \eta\,\nabla f(p)" />
@@ -404,7 +404,7 @@ function ContourSandbox() {
 export default function Gradient() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           一元函数 <TeX math="f(x)" /> 的导数回答「往右走，f 涨多快」。可当输入变成两个数——
           <TeX math="f(x, y)" /> 是一张起伏的曲面——你站在山坡上，能走的方向就有无穷多个：
@@ -417,7 +417,7 @@ export default function Gradient() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：站上这座山">
+      <Section title="核心沙盒：站上这座山">
         <p>
           先解决「方向太多」的问题：<b>一次只放开一个方向</b>。把 y 冻结住，只沿 x 轴挪动，
           曲面就切出一条一元曲线，它的斜率叫偏导数 <TeX math="\partial f/\partial x" />；
@@ -436,7 +436,7 @@ export default function Gradient() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           为什么「两个偏导数拼起来」恰好指向最陡方向？因为在放大镜下，任何光滑曲面局部都是一块
           <b>平坦的斜板</b>。斜板上往东走 1 步升 <TeX math="a" />，往北走 1 步升 <TeX math="b" />，
@@ -451,7 +451,7 @@ export default function Gradient() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：等高线视角与梯度下降">
+      <Section title="动手操作：等高线视角与梯度下降">
         <p>
           从正上方俯视这座山，就得到等高线图。粉色小箭头是各处的梯度——注意看：
           它们<b>永远垂直于脚下的等高线</b>，指向高处；等高线越密（坡越陡），箭头越长。
@@ -466,7 +466,7 @@ export default function Gradient() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="为什么梯度总是垂直于等高线？"
           hint="沿着等高线走，高度变化是多少？再想想「斜板上升高 = au + bv」。"
@@ -486,7 +486,7 @@ export default function Gradient() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「梯度是曲面上的一个切线方向，是贴着山坡的三维箭头」">
           梯度住在<b>输入平面</b>里，是个二维向量 <TeX math="(\partial f/\partial x,\ \partial f/\partial y)" />——
           它是「地图上的指令」，不是「山上的路线」。反例：在峰顶，曲面的切平面是水平的，
@@ -502,7 +502,7 @@ export default function Gradient() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -553,7 +553,7 @@ export default function Gradient() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           往回看，梯度是<b>导数</b>在多维输入上的自然升级，而它本身是一支<b>向量</b>——
           两条前置知识在这里合流。往前看，「方向导数 = 梯度与方向的点积」会把这页的直觉变成定理；

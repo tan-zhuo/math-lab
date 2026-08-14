@@ -178,7 +178,7 @@ function EpsilonSandbox() {
 export default function LimitIntuition() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           微积分要处理的都是「无限」的问题：把曲线切成无限短的小段，把面积拆成无限薄的薄片。
           但「无限」本身没法直接计算——你不能真的做无限次操作。极限就是数学发明的<b>驯服无限的工具</b>：
@@ -191,7 +191,7 @@ export default function LimitIntuition() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：逼近一个不存在的点">
+      <Section title="核心沙盒：逼近一个不存在的点">
         <p>
           下图是 <TeX math="f(x)=\frac{x^2-1}{x-1}" /> 的图像。除了 <TeX math="x=1" /> 之外它处处等于{" "}
           <TeX math="x+1" />，所以图像是一条直线——但在 <TeX math="x=1" /> 处<b>挖了一个洞</b>（空心圆）。
@@ -203,7 +203,7 @@ export default function LimitIntuition() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           你刚才看到的就是极限的全部：<TeX math="f(1)" /> <b>不存在</b>，但{" "}
           <TeX math="\lim_{x \to 1} f(x) = 2" /> <b>存在</b>。极限从不关心「x=1 那一点上发生了什么」，
@@ -215,7 +215,7 @@ export default function LimitIntuition() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：一场「你出题我接招」的游戏">
+      <Section title="动手操作：一场「你出题我接招」的游戏">
         <p>
           「越来越接近」听着舒服，但数学上怎么说清？可以变成一场游戏：
           <b>你</b>先提要求——「我要 f(x) 离 2 的误差小于 ε」（绿色横带）；
@@ -228,7 +228,7 @@ export default function LimitIntuition() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="为什么必须左右两边都检查？只从一边逼近不行吗？"
           hint={'考虑 g(x) = |x|/x：x 是正数时 g=1，x 是负数时 g=-1。它在 x→0 时的极限是什么？'}
@@ -247,7 +247,7 @@ export default function LimitIntuition() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「求极限就是把值代进去」">
           代入法只对<b>连续</b>函数管用，而极限恰恰是为「代不进去」的场合发明的。
           本页的 <TeX math="f(x)=\frac{x^2-1}{x-1}" /> 代入 x=1 得 0/0，是彻底的无定义——
@@ -260,7 +260,7 @@ export default function LimitIntuition() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -299,7 +299,7 @@ export default function LimitIntuition() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           极限是微积分大厦唯一的地基。下一页你会看到，<b>导数</b>就是一个极限——割线斜率在「间隔缩到 0」时的目的地；
           再往后，<b>积分</b>也是一个极限——矩形面积和在「切得无限细」时的目的地。学会了「问趋势而不问终点」，

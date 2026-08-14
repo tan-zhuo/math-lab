@@ -17,10 +17,10 @@ export function Reveal({
 
   return (
     <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/50 dark:bg-zinc-900/50 p-4 my-3">
-      <p className="font-medium">🤔 {question}</p>
+      <p className="font-medium">{question}</p>
       {step >= 1 && hint && (
         <p className="mt-2 text-sm text-amber-700 dark:text-amber-400">
-          💡 提示：{hint}
+          提示：{hint}
         </p>
       )}
       {step >= 2 && (

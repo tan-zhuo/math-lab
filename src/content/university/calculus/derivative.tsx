@@ -228,7 +228,7 @@ function DerivativeCurveSandbox() {
 export default function Derivative() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           「这辆车的速度是 60 km/h」——这句话其实很奇怪。速度 = 路程 ÷ 时间，可「某一瞬间」的时间是 0，
           路程也是 0，0/0 算不出任何东西。但测速仪明明白白显示着 60。<b>「瞬时变化率」到底是什么？</b>
@@ -239,7 +239,7 @@ export default function Derivative() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：看着割线变成切线">
+      <Section title="核心沙盒：看着割线变成切线">
         <p>
           曲线是 <TeX math="f(x)=\frac{x^3}{8}-x+1" />。粉色的<b>割线</b>穿过曲线上两点：
           <TeX math="(a, f(a))" /> 和 <TeX math="(a+h, f(a+h))" />，它的斜率{" "}
@@ -253,7 +253,7 @@ export default function Derivative() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉：三张面孔，一个本质">
+      <Section title="关键直觉：三张面孔，一个本质">
         <p>
           <TeX math="f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}" /> 这一个式子，同时有三种读法：
         </p>
@@ -269,7 +269,7 @@ export default function Derivative() {
         <p>三张面孔说的是同一件事：<b>导数是函数在一点处的「局部放大后的样子」</b>。</p>
       </Section>
 
-      <Section icon="➕" title="动手操作：导数自己也是一个函数">
+      <Section title="动手操作：导数自己也是一个函数">
         <p>
           每个 a 都有自己的 f′(a)——把这些值收集起来，就得到一个新函数 f′(x)。
           下面上下两个坐标系联动：上图是 f 和它的切线，下图记录你扫过的每一个点 <TeX math="(a, f'(a))" />。
@@ -282,7 +282,7 @@ export default function Derivative() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="g(x)=|x| 在 x=0 处有导数吗？"
           hint="分别从右边（h>0）和左边（h<0）算割线斜率 (g(h)-g(0))/h，两边的极限一样吗？"
@@ -302,7 +302,7 @@ export default function Derivative() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「导数就是平均变化率」">
           平均变化率是<b>割线</b>的斜率，依赖你选了多长的区间；导数是<b>切线</b>的斜率，是割线在区间缩向 0 时的极限，
           只属于一个点。反例：开车 1 小时走了 60 km，平均速度 60 km/h——但途中你完全可能一脚油门到过 120，
@@ -315,7 +315,7 @@ export default function Derivative() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -338,7 +338,7 @@ export default function Derivative() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           你已经会「从 f 造出 f′」。下一页要问反问题：<b>知道每一刻的变化快慢，能不能把总量攒回来？</b>
           ——由速度求路程，由陡峭程度求高度。那就是积分。而「求导与积分互为逆运算」这个惊喜，

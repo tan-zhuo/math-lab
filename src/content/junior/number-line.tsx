@@ -250,7 +250,7 @@ function AbsSandbox() {
 export default function NumberLine() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           小学的数都是「有多少个」：3 个苹果、半张披萨。可是温度会降到零下，电梯会开到地下二层，
           账户里的钱会变成「欠 5 块」——这些光靠「个数」装不下。数学的办法很干脆：
@@ -262,7 +262,7 @@ export default function NumberLine() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：加法就是走路">
+      <Section title="核心沙盒：加法就是走路">
         <p>
           下面的小球演示 <TeX math="a + b" />：先从 0 一步跳到 <TeX math="a" />
           ，再一格一格地跳 <TeX math="b" /> 步。<b>b 是负数时，小球就朝左跳</b>
@@ -275,7 +275,7 @@ export default function NumberLine() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           在数轴上，<b>每个数有两个身份</b>：一个是「位置」（3 就是右边第 3 格那个点），
           一个是「移动指令」（+3 就是向右走 3 格，−5 就是向左走 5 格）。
@@ -289,7 +289,7 @@ export default function NumberLine() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：绝对值与相反数">
+      <Section title="动手操作：绝对值与相反数">
         <p>
           把 x 和 −x 同时标在数轴上：它们永远在原点两侧对称的位置，像照镜子。
           <b>绝对值 <TeX math="|x|" /> 就是 x 到原点的距离</b>——距离没有方向，所以绝对值从不为负。
@@ -300,7 +300,7 @@ export default function NumberLine() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="x 是负数时，−x 是正数还是负数？"
           hint="别盯着负号猜，去沙盒里把 x 拉到 −6，看 −x 标在哪一侧。"
@@ -319,7 +319,7 @@ export default function NumberLine() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「绝对值就是把负号去掉」">
           这个口诀对负数碰巧管用，但会让你在 <TeX math="|-x|" /> 这类式子上栽跟头：
           若 x = −3，「去掉负号」会让人误以为 <TeX math="|-x|" /> 就是 x，
@@ -333,7 +333,7 @@ export default function NumberLine() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -360,7 +360,7 @@ export default function NumberLine() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           数轴是一切「数形结合」的起点：下一个概念「方程就是天平」里，解出来的 x
           就落在这条线上的某个位置；再往后，两条数轴垂直一搭，就成了坐标系，

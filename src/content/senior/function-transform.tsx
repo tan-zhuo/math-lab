@@ -133,7 +133,7 @@ function TransformSandbox() {
               onClick={() => setTracking((v) => !v)}
               className="ml-auto px-3 py-1 rounded-lg border border-amber-400/60 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-sm hover:bg-amber-500/20 transition-colors"
             >
-              {tracking ? "⏸ 停止追踪" : "▶ 同值追踪"}
+              {tracking ? " 停止追踪" : "▶ 同值追踪"}
             </button>
           </div>
           <Slider label="a · 左右平移" value={a} min={-3} max={3} step={0.1} onChange={setA} format={(v) => v.toFixed(1)} />
@@ -241,7 +241,7 @@ function MatchGame() {
           <path d={curvePath(user)} fill="none" stroke="#facc15" strokeWidth={2.5} />
         </svg>
         <p className={`text-center text-sm mt-1 font-medium ${matched ? "text-emerald-600 dark:text-emerald-400" : "text-zinc-400"}`}>
-          {matched ? "🎉 对上了！（参数不唯一也算——只要曲线重合，就是同一个函数）" : "还没对齐，继续调……"}
+          {matched ? " 对上了！（参数不唯一也算——只要曲线重合，就是同一个函数）" : "还没对齐，继续调……"}
         </p>
       </div>
     </VizPanel>
@@ -252,7 +252,7 @@ function MatchGame() {
 export default function FunctionTransform() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           高中会遇到一大family的函数：<TeX math="y=(x-3)^2+1" />、<TeX math="y=2\sin(2x)" />、
           <TeX math="y=\frac{1}{2}|x+1|" />……如果每个都当新函数从头研究，学不完。
@@ -264,7 +264,7 @@ export default function FunctionTransform() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：四个旋钮">
+      <Section title="核心沙盒：四个旋钮">
         <p>
           虚线是原函数 <TeX math="f" />，黄色实线是 <TeX math="y = c\cdot f\big(d(x+a)\big)+b" />。
           每次只动一个滑块，盯住图像的反应。
@@ -276,7 +276,7 @@ export default function FunctionTransform() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉：动 x 的都是反的">
+      <Section title="关键直觉：动 x 的都是反的">
         <p>
           <b>写在括号外面的（b、c），改的是输出 y</b>：算完 f 再加 b、再乘 c，图像就老老实实向上移、竖着拉——顺着直觉走。
         </p>
@@ -292,7 +292,7 @@ export default function FunctionTransform() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：对准目标">
+      <Section title="动手操作：对准目标">
         <p>
           反过来玩：给你一条绿色目标曲线，你来当「变换工程师」，把黄色实线调到和它重合。
         </p>
@@ -303,7 +303,7 @@ export default function FunctionTransform() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="y = f(2x + 4) 是把 f 先横向压缩一半再左移 4，还是先左移再压缩？两种顺序结果一样吗？"
           hint="把式子改写成 f(2(x+2)) 再看。"
@@ -328,7 +328,7 @@ export default function FunctionTransform() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「f(x+2) 里是加号，所以图像向右（正方向）移动」">
           反例摆在眼前：<TeX math="f(x)=x^2" /> 的最低点在 <TeX math="x=0" />；
           而 <TeX math="f(x+2)=(x+2)^2" /> 的最低点在 <TeX math="x=-2" />——在<b>左边</b>。
@@ -343,7 +343,7 @@ export default function FunctionTransform() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -370,7 +370,7 @@ export default function FunctionTransform() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           这四个旋钮马上就要在<b>三角函数</b>里大显身手：<TeX math="y=A\sin(\omega x+\varphi)+k" />
           里的振幅、频率、相位、中线，正是 c、d、a、b 换了名字。往远处看，「改输入 vs 改输出」的对比，

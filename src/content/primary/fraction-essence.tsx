@@ -242,7 +242,7 @@ function CompareSandbox() {
       <div className="px-4 pb-3 text-center font-medium">
         {equal ? (
           <span className="text-emerald-600 dark:text-emerald-400">
-            两条涂得一样多！<TeX math={`\\frac{${Math.min(a, b)}}{${b}} = \\frac{${Math.min(c, e)}}{${e}}`} /> 是等值分数 ✨
+            两条涂得一样多！<TeX math={`\\frac{${Math.min(a, b)}}{${b}} = \\frac{${Math.min(c, e)}}{${e}}`} /> 是等值分数 
           </span>
         ) : (
           <span>
@@ -258,7 +258,7 @@ function CompareSandbox() {
 export default function FractionEssence() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           两个小朋友分一块披萨，每人拿多少？「半块」！可是数字 0、1、2、3……里没有「半」呀。
           整数之间有大片大片的空隙，住着无数说不出名字的量。
@@ -269,7 +269,7 @@ export default function FractionEssence() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：切披萨，找位置">
+      <Section title="核心沙盒：切披萨，找位置">
         <p>
           上面是披萨：分母决定切几刀，分子决定拿几块。下面是<b>数轴</b>：注意那个粉色的点——
           每个分数都在数轴上有一个自己的家，<b>它自己就是一个数</b>，和 0、1、2 住在同一条街上。
@@ -281,7 +281,7 @@ export default function FractionEssence() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           <TeX math="\frac{3}{4}" /> 不是「3 和 4 摞在一起」，而是一个动作的结果：
           切 4 份、取 3 份。它是数轴上一个<b>确定的点</b>，比 0 大、比 1 小，
@@ -294,7 +294,7 @@ export default function FractionEssence() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：长条比大小">
+      <Section title="动手操作：长条比大小">
         <p>
           两个分数谁大？别看数字，<b>看长度</b>！两条一样长的长条，各自按分母切开、按分子涂色，
           谁涂得长谁就大。再按按「魔法按钮」：1/2、2/4、3/6……涂出来居然一样长！
@@ -306,7 +306,7 @@ export default function FractionEssence() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="为什么分母越大，每份反而越小？"
           hint="同一块披萨，分给 2 个人和分给 8 个人，每人拿到的一样多吗？"
@@ -325,7 +325,7 @@ export default function FractionEssence() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「1/3 比 1/2 大，因为 3 比 2 大」">
           恰恰相反！分母是「切几份」：切 3 份比切 2 份切得更碎，每份更小。
           去沙盒里摆一摆：1/3 的长条只涂到 0.33，1/2 涂到一半。
@@ -338,7 +338,7 @@ export default function FractionEssence() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question="一块披萨切成 8 份，你吃了 3 份，剩下的是这块披萨的几分之几？"
           options={[
@@ -361,7 +361,7 @@ export default function FractionEssence() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           「分数是数轴上的点」这个想法，会在初中长成一整条<b>数轴世界</b>：负数、小数、有理数都要住进来。
           而「同一个数有很多名字」的魔法，就是以后<b>通分、约分</b>的全部秘密。

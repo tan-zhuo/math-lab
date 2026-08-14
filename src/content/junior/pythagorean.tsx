@@ -268,7 +268,7 @@ function DistanceViz() {
             <span style={{ color: YELLOW }}>{Number.isInteger(dist) ? dist : dist.toFixed(2)}</span>
             {isTriple && (
               <span className="ml-2 text-emerald-600 dark:text-emerald-400">
-                ✨ 整数！{Math.min(dx, dy)}-{Math.max(dx, dy)}-{dist} 是一组勾股数
+                 整数！{Math.min(dx, dy)}-{Math.max(dx, dy)}-{dist} 是一组勾股数
               </span>
             )}
           </div>
@@ -301,7 +301,7 @@ function DistanceViz() {
 export default function Pythagorean() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           有些长度你没法直接去量：斜靠在墙上的梯子有多长？电视机的「55 英寸」对角线是怎么算出来的？
           斜穿操场的近路到底省了几步？这些「斜着的距离」都藏在一个直角三角形里——
@@ -314,7 +314,7 @@ export default function Pythagorean() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：三个正方形">
+      <Section title="核心沙盒：三个正方形">
         <p>
           这个公式说的<b>不是数字戏法，而是面积</b>：在直角三角形的三条边上各立一个正方形，
           两条直角边上的<span style={{ color: PINK }}>粉色</span>、<span style={{ color: SKY }}>蓝色</span>正方形，
@@ -328,7 +328,7 @@ export default function Pythagorean() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           勾股定理是一句<b>面积语言</b>，不是长度语言。<TeX math="a^2" /> 不该念成「a 的平方」这么抽象——
           它就是一块边长为 a 的正方形地砖。定理说的是：两块小地砖敲碎了，恰好能铺满那块大的。
@@ -346,7 +346,7 @@ export default function Pythagorean() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：弦图——不用一个字的证明">
+      <Section title="动手操作：弦图——不用一个字的证明">
         <p>
           「恰好相等」不能光靠量，得<b>证明</b>。中国古代的「弦图」给了一个漂亮的办法：
           拿 4 个完全相同的直角三角形，放进一个边长为 <TeX math="a+b" /> 的大正方形里。
@@ -365,7 +365,7 @@ export default function Pythagorean() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="不用尺子量，你能从 a² + b² = c² 直接说明「斜边一定是三边中最长的」吗？"
           hint="c² 等于 a² 加上一个正数，那 c² 和 a² 谁大？"
@@ -385,7 +385,7 @@ export default function Pythagorean() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「任何三角形都满足 a² + b² = c²」">
           只有<b>直角</b>三角形才行。反例：边长 3、4、6 的三角形，<TeX math="3^2 + 4^2 = 25" /> 可
           <TeX math="6^2 = 36" />，不相等——因为 3 和 4 的夹角被「掰开」成了钝角。
@@ -400,7 +400,7 @@ export default function Pythagorean() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question="一个直角三角形，两条直角边是 6 和 8，斜边是多少？"
           options={[
@@ -419,7 +419,7 @@ export default function Pythagorean() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           你已经用到了它最重要的推广：<b>距离公式</b>。往后学空间向量时，长方体的体对角线只是「勾股用两次」：
           <TeX math="d = \sqrt{a^2 + b^2 + c^2}" />，向量的长度也是同一个根号。

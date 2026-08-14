@@ -193,7 +193,7 @@ function RotationSandbox() {
       <div className="px-4 pb-3 text-center font-medium">
         {snapped && angle > 2 ? (
           <span className="text-pink-600 dark:text-pink-400">
-            咔哒！重合了 ✨ {shape.name}每转 {step}° 就和幻影重合一次
+            咔哒！重合了  {shape.name}每转 {step}° 就和幻影重合一次
           </span>
         ) : (
           <span className="text-sm text-zinc-500">
@@ -208,7 +208,7 @@ function RotationSandbox() {
 export default function ShapesSymmetry() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           蝴蝶的翅膀、雪花的花纹、剪纸窗花……为什么它们让人觉得「好看」？
           偷偷告诉你：<b>好看是有数学原因的</b>。
@@ -219,7 +219,7 @@ export default function ShapesSymmetry() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：会转的镜子">
+      <Section title="核心沙盒：会转的镜子">
         <p>
           粉色虚线是一面镜子。你在格子里摆的每个色块，镜子里都有一个「双胞胎」。
           <b>点击格子</b>可以增删色块，拖滑块可以把镜子转到任何角度——注意看双胞胎怎么跟着跑！
@@ -231,7 +231,7 @@ export default function ShapesSymmetry() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           <b>轴对称</b>的意思是：图形里藏着一条「折痕线」，沿它对折，左右两半严丝合缝。
           镜子做的事就是「翻过去」：每个点跳到镜子线的另一边，跳的距离和原来一样远。
@@ -242,7 +242,7 @@ export default function ShapesSymmetry() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：转一转还是它">
+      <Section title="动手操作：转一转还是它">
         <p>
           对称还有另一种玩法：不折，<b>转</b>。把图形绕中心慢慢转，转到某个角度，
           它会「咔哒」一声和原来的自己重合——好像根本没动过！
@@ -254,7 +254,7 @@ export default function ShapesSymmetry() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="圆有多少条对称轴？"
           hint="随便挑一条穿过圆心的直线，沿它对折试试。再挑一条呢？"
@@ -272,7 +272,7 @@ export default function ShapesSymmetry() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「平行四边形沿对角线对折能重合，所以它有对称轴」">
           剪一个普通的平行四边形（不是菱形、不是长方形），沿对角线真的折一下——
           两半会岔开，根本对不齐！它骗过了很多人的眼睛。
@@ -284,7 +284,7 @@ export default function ShapesSymmetry() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question="正五边形绕中心旋转，最少转多少度能和原来重合？"
           options={[
@@ -303,7 +303,7 @@ export default function ShapesSymmetry() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           「翻过去」「转一转」其实是图形的两种<b>运动</b>。到了初中，你会给它们起正式的名字——
           轴对称、旋转、平移，还会发现「全等」就是「搬得动」：几何变换是看图形的第二双眼睛。

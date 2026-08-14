@@ -30,7 +30,7 @@ export function SettingsPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 pb-24 pt-12">
-      <h1 className="text-3xl font-bold mb-8">⚙️ 设置</h1>
+      <h1 className="text-3xl font-bold mb-8">设置</h1>
 
       <section className="space-y-6">
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 flex items-center justify-between">
@@ -44,7 +44,7 @@ export function SettingsPage() {
             onClick={toggleTheme}
             className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-indigo-400 transition-colors"
           >
-            {theme === "dark" ? "☀️ 切到浅色" : "🌙 切到深色"}
+            {theme === "dark" ? "切到浅色" : "切到深色"}
           </button>
         </div>
 
@@ -59,14 +59,14 @@ export function SettingsPage() {
               onClick={exportData}
               className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-indigo-400 transition-colors text-sm"
             >
-              📦 导出进度 (JSON)
+              导出进度 (JSON)
             </button>
             {!confirming ? (
               <button
                 onClick={() => setConfirming(true)}
                 className="px-4 py-2 rounded-xl border border-rose-300 dark:border-rose-500/50 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition-colors text-sm"
               >
-                🗑️ 重置全部进度
+                重置全部进度
               </button>
             ) : (
               <span className="flex items-center gap-2 text-sm">
@@ -92,7 +92,7 @@ export function SettingsPage() {
         </div>
 
         <div className="rounded-2xl border border-amber-300/50 dark:border-amber-500/30 bg-amber-500/5 p-5 text-sm leading-relaxed">
-          <h2 className="font-bold mb-2">⚠️ 关于你的数据</h2>
+          <h2 className="font-bold mb-2">关于你的数据</h2>
           <p className="text-zinc-700 dark:text-zinc-300">
             Math Lab 没有服务器，也不需要登录。所有学习进度、掌握标记和收藏
             <b>仅保存在当前浏览器的本地存储（localStorage）中</b>。
@@ -102,7 +102,7 @@ export function SettingsPage() {
         </div>
 
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 text-sm">
-          <h2 className="font-bold mb-2">⌨️ 键盘快捷键</h2>
+          <h2 className="font-bold mb-2">键盘快捷键</h2>
           <ul className="space-y-1.5 text-zinc-600 dark:text-zinc-400">
             <li><kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-xs">←</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-xs">→</kbd> 上一个 / 下一个概念</li>
             <li><kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-xs">1</kbd> <kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-xs">2</kbd> <kbd className="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 font-mono text-xs">3</kbd> 标记 了解 / 有感觉 / 掌握</li>

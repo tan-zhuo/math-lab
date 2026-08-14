@@ -2,12 +2,12 @@ import { Suspense, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { conceptById, conceptComponent, ORDERED } from "../content/registry";
 import { useAppStore } from "../lib/store";
-import { STAGE_INFO, type MasteryLevel } from "../lib/types";
+import { STAGE_INFO, SUBPATH_TITLES, type MasteryLevel } from "../lib/types";
 
-const LEVEL_LABELS: { level: MasteryLevel; label: string; emoji: string }[] = [
-  { level: 1, label: "了解", emoji: "👀" },
-  { level: 2, label: "有感觉", emoji: "💡" },
-  { level: 3, label: "掌握", emoji: "🎯" },
+const LEVEL_LABELS: { level: MasteryLevel; label: string }[] = [
+  { level: 1, label: "了解" },
+  { level: 2, label: "有感觉" },
+  { level: 3, label: "掌握" },
 ];
 
 export function ConceptPage() {
@@ -73,20 +73,24 @@ export function ConceptPage() {
             to={`/${meta.stage}`}
             className="hover:text-indigo-500 transition-colors"
           >
-            {stage.emoji} {stage.title}
+            {stage.title}
           </Link>
           {meta.subPath && (
             <>
               <span>/</span>
-              <span>{meta.subPath === "linear-algebra" ? "线性代数" : "微积分"}</span>
+              <span>{SUBPATH_TITLES[meta.subPath] ?? meta.subPath}</span>
             </>
           )}
           <button
             onClick={() => toggleBookmark(meta.id)}
-            className="ml-auto text-lg hover:scale-110 transition-transform"
+            className={`ml-auto text-xs px-2.5 py-1 rounded-lg border transition-colors ${
+              bookmarked
+                ? "border-indigo-400 text-indigo-600 dark:text-indigo-400 bg-indigo-500/10"
+                : "border-zinc-300 dark:border-zinc-700 hover:border-indigo-400"
+            }`}
             title="收藏（快捷键 b）"
           >
-            {bookmarked ? "⭐" : "☆"}
+            {bookmarked ? "已收藏" : "收藏"}
           </button>
         </div>
         <h1 className="text-3xl font-bold mb-3">{meta.title}</h1>
@@ -124,7 +128,7 @@ export function ConceptPage() {
         </Suspense>
       ) : (
         <div className="py-20 text-center text-zinc-500">
-          这个概念的内容正在建设中 🚧
+          这个概念的内容正在建设中
         </div>
       )}
 
@@ -134,7 +138,7 @@ export function ConceptPage() {
           你对这个概念的感觉如何？（快捷键 1 / 2 / 3）
         </p>
         <div className="flex gap-2 flex-wrap">
-          {LEVEL_LABELS.map(({ level: l, label, emoji }) => (
+          {LEVEL_LABELS.map(({ level: l, label }) => (
             <button
               key={l}
               onClick={() => setLevel(meta.id, level === l ? 0 : l)}
@@ -144,7 +148,7 @@ export function ConceptPage() {
                   : "border-zinc-300 dark:border-zinc-700 hover:border-indigo-400"
               }`}
             >
-              {emoji} {label}
+              {label}
             </button>
           ))}
         </div>

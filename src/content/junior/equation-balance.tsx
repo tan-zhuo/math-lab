@@ -155,7 +155,7 @@ function BalanceSandbox() {
               disabled={l.c === 0}
               className="text-xs px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-400 hover:bg-rose-500/25 transition-colors disabled:opacity-35 disabled:cursor-not-allowed"
             >
-              ⚠ 只减左边的 1（违规对比）
+               只减左边的 1（违规对比）
             </button>
           </div>
         </>
@@ -185,13 +185,13 @@ function BalanceSandbox() {
           </text>
           {solved && (
             <text x={300} y={62} textAnchor="middle" className="text-[15px] font-mono font-bold fill-emerald-500">
-              🎉 x 现身了：x = {r.c}
+               x 现身了：x = {r.c}
             </text>
           )}
         </svg>
         {warning && (
           <div className="absolute inset-x-0 bottom-2 text-center text-sm font-medium text-rose-600 dark:text-rose-400">
-            ⚠ 只动了一边，两盘不一样重，天平歪了——等号已经不成立！
+             只动了一边，两盘不一样重，天平歪了——等号已经不成立！
           </div>
         )}
       </div>
@@ -202,7 +202,7 @@ function BalanceSandbox() {
 export default function EquationBalance() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           「一个数乘 2 再加 3 等于 11，这个数是几？」——靠凑当然能凑出来，但数字一大、
           式子一长，凑就没戏了。方程是更聪明的办法：<b>先把不知道的数叫 x，大大方方写出等式</b>，
@@ -214,7 +214,7 @@ export default function EquationBalance() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：天平上的方程">
+      <Section title="核心沙盒：天平上的方程">
         <p>
           左盘放着 2 个装有相同神秘重量的「x 方块」和 3 个 1 克砝码，右盘放 11 个 1 克砝码，
           天平恰好水平——这就是 <TeX math="2x + 3 = 11" />。
@@ -229,7 +229,7 @@ export default function EquationBalance() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           等号不是「写出答案」的信号，而是一句宣言：<b>「左右两边一样重。」</b>
           既然一样重，两边同加、同减、同乘、同除（除数不为 0），照样一样重。
@@ -243,7 +243,7 @@ export default function EquationBalance() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：两边都有 x 怎么办">
+      <Section title="动手操作：两边都有 x 怎么办">
         <p>
           切到第二道方程 <TeX math="3x + 2 = 2x + 6" />：两个盘里都有 x 方块。
           别慌——x 方块虽然不知道多重，但<b>每块一样重</b>，
@@ -256,7 +256,7 @@ export default function EquationBalance() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="解方程时能不能「两边同乘 0」？天平上看会发生什么？"
           hint="两盘各自变成原来重量的 0 倍，天平还平吗？平——但你还剩下什么信息？"
@@ -276,7 +276,7 @@ export default function EquationBalance() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「移项就是把数字搬到另一边，记得变号就行」">
           把它当成「搬家规则」死记，就会出现 <TeX math="2x = 8" /> →{" "}
           <TeX math="x = 8 - 2" /> 这种经典错误：2 是乘在 x 上的，不是加上去的，
@@ -291,7 +291,7 @@ export default function EquationBalance() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -318,7 +318,7 @@ export default function EquationBalance() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           现在你手里有两件工具：数轴（数的位置）和天平（等式的操作）。把它们合起来问一个新问题——
           「当 x 不停变化时，<TeX math="2x + 3" /> 会怎样变化？」——答案画在坐标系里，

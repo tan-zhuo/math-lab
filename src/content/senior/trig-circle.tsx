@@ -70,7 +70,7 @@ function CircleUnroll() {
               onClick={() => setPlaying((v) => !v)}
               className="px-3 py-1 rounded-lg border border-amber-400/60 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-sm hover:bg-amber-500/20 transition-colors"
             >
-              {playing ? "⏸ 暂停" : "▶ 匀速转动"}
+              {playing ? " 暂停" : "▶ 匀速转动"}
             </button>
             <span className="text-xs text-zinc-500">
               sin θ = <span className="text-pink-500 font-mono">{Math.sin(theta).toFixed(3)}</span>
@@ -174,7 +174,7 @@ function IdentitySandbox() {
 export default function TrigCircle() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           初中的 sin、cos 被关在直角三角形里，角度最多到 90°。可现实世界里到处是<b>转圈和振荡</b>：
           摩天轮、交流电、声波、四季气温……这些运动的角度会一直转下去，还会「转回来」。
@@ -186,7 +186,7 @@ export default function TrigCircle() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：转圈时的影子记录仪">
+      <Section title="核心沙盒：转圈时的影子记录仪">
         <p>
           左边：点 P 在半径为 1 的圆上，转过的角是 θ。它落在 y 轴上的影子（粉色）是{" "}
           <TeX math="\sin\theta" />，落在 x 轴上的影子（蓝色）是 <TeX math="\cos\theta" />。
@@ -199,7 +199,7 @@ export default function TrigCircle() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           <b>sin θ 就是「转到角 θ 时的高度」，cos θ 就是「横向位置」</b>。
           一旦这样想，很多背诵项都变成了「看图说话」：
@@ -213,7 +213,7 @@ export default function TrigCircle() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：勾股恒等式的样子">
+      <Section title="动手操作：勾股恒等式的样子">
         <p>
           两个影子和半径围成一个直角三角形：横边 <TeX math="\cos\theta" />、竖边 <TeX math="\sin\theta" />、
           斜边是半径，长度永远是 1。勾股定理立刻给出：
@@ -226,7 +226,7 @@ export default function TrigCircle() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="不用计算器，怎么从圆上直接看出 sin 150° 的值？"
           hint="150° 的点和 30° 的点，高度有什么关系？"
@@ -250,7 +250,7 @@ export default function TrigCircle() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「sin 是对边比斜边，所以角度必须小于 90°，sin 也不可能是负数」">
           「对边比斜边」只是 sin 在 0°~90° 之间的<b>特例</b>。真正的定义是圆上的高度：
           转到 210° 时，P 在 x 轴下方，高度是负的，所以 <TeX math="\sin 210^\circ=-\tfrac{1}{2}" />，
@@ -263,7 +263,7 @@ export default function TrigCircle() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -290,7 +290,7 @@ export default function TrigCircle() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           「转圈 → 波形」这座桥通向很远的地方：物理里的简谐振动和交流电、音乐里的音高与和声，
           都是 <TeX math="A\sin(\omega t+\varphi)" /> 的舞台——而这正是上一页四个变换旋钮的实战。

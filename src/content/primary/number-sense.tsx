@@ -152,14 +152,14 @@ function PackSandbox() {
           disabled={ones < 10}
           className="text-sm px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
-          📦 打包：10 个一 → 1 个十
+           打包：10 个一 → 1 个十
         </button>
         <button
           onClick={() => tens >= 1 && (setTens(tens - 1), setOnes(ones + 10))}
           disabled={tens < 1}
           className="text-sm px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 hover:bg-amber-500/25 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
-          ✂️ 拆包：1 个十 → 10 个一
+           拆包：1 个十 → 10 个一
         </button>
       </div>
     </VizPanel>
@@ -169,7 +169,7 @@ function PackSandbox() {
 export default function NumberSense() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           很久很久以前，牧羊人数羊：一只、两只、三只……羊多了怎么办？总不能发明一万个不同的名字吧！
           于是人们想了个聪明办法：<b>满 10 个就捆成一捆</b>。捆多了，再把 10 捆捆成一大捆。
@@ -180,7 +180,7 @@ export default function NumberSense() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：十进制积木">
+      <Section title="核心沙盒：十进制积木">
         <p>
           想象你有一大堆小积木。每凑够 10 个小格，就拼成 1 根长条；每凑够 10 根长条，就拼成 1 块大方块。
           注意看：数字变大时，积木是怎么自动「打包」的。
@@ -191,7 +191,7 @@ export default function NumberSense() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           数不是纸上的符号，是<b>「多少」的感觉</b>。347 不是「三四七」三个字，
           而是 3 块大方块、4 根长条、7 个小格——闭上眼睛你都能「看见」它有多少。
@@ -202,7 +202,7 @@ export default function NumberSense() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：打包与拆包">
+      <Section title="动手操作：打包与拆包">
         <p>
           竖式里神秘的「进位 1」到底是什么？其实就是<b>打包</b>：个位凑够了 10 个，
           打包成 1 根「十」条，搬到十位去。借位则是反过来<b>拆包</b>。按按下面的按钮试试。
@@ -213,7 +213,7 @@ export default function NumberSense() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="「10」这个数里，1 和 0 各自在说什么悄悄话？"
           hint="想想积木：数到十的时候，散块都去哪了？"
@@ -230,7 +230,7 @@ export default function NumberSense() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「37 和 73 用的数字一样，所以差不多大」">
           位置完全不同！37 是 3 捆加 7 个散的；73 是 7 捆加 3 个散的。
           用积木一摆就露馅了：73 比 37 整整多出 36 个小格。
@@ -243,7 +243,7 @@ export default function NumberSense() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question="10 根「十」条打包在一起，变成什么？"
           options={[
@@ -262,7 +262,7 @@ export default function NumberSense() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           有了「数是多少、位置定价值」的感觉，下一步就好玩了：把积木<b>摆成方阵</b>，
           你会发现乘法根本不用死记硬背——它就是数一块长方形有多大。下一站：「乘法就是面积」。

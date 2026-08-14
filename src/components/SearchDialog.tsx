@@ -83,7 +83,6 @@ export function SearchDialog({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span>{STAGE_INFO[c.stage].emoji}</span>
                   <span className="font-medium">{c.title}</span>
                   <span className="ml-auto text-xs text-zinc-500">
                     {STAGE_INFO[c.stage].title}

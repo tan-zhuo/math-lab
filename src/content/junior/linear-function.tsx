@@ -207,7 +207,7 @@ function MachineSandbox() {
 export default function LinearFunction() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           方程回答的是「x 是几」这种一锤子买卖。可生活里更多的问题是<b>连续追问</b>：
           打车费随公里数怎么涨？水位随时间怎么降？话费随通话时长怎么变？
@@ -219,7 +219,7 @@ export default function LinearFunction() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：k 管倾斜，b 管高低">
+      <Section title="核心沙盒：k 管倾斜，b 管高低">
         <p>
           下面是 <TeX math="y = kx + b" /> 的图像。粉色三角形是「变化的节奏」：
           <b>横着走 1 步，竖着就走 k 步</b>——不管你在直线的哪一段，这个三角形都长一样，
@@ -232,7 +232,7 @@ export default function LinearFunction() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           k 和 b 各管一件事，别混：<b>k 是节奏</b>——x 每前进 1，y 变化多少。
           k 越大坡越陡，k 为负则一路下坡，k=0 是平地。<b>b 是起点</b>——x=0 时 y 在哪。
@@ -244,7 +244,7 @@ export default function LinearFunction() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：函数是一台机器">
+      <Section title="动手操作：函数是一台机器">
         <p>
           换个角度：把 <TeX math="y = kx + b" /> 看成一台流水线机器。x 从左边送进去，
           先被「×k」加工，再被「+b」加工，右边输出 y。图像上的每一个点{" "}
@@ -257,7 +257,7 @@ export default function LinearFunction() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="两条一次函数的直线永不相交，k 和 b 满足什么条件？"
           hint="不相交=平行。是什么决定了直线的「倾斜程度」？"
@@ -276,7 +276,7 @@ export default function LinearFunction() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「k 大的直线一定在 k 小的直线上方」">
           k 比的是<b>坡度</b>，不是<b>高度</b>。y = 3x − 100 的坡再陡，
           在 x=0 附近也远远趴在 y = 0.1x + 5 的下面。两条线谁高谁低，
@@ -289,7 +289,7 @@ export default function LinearFunction() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -316,7 +316,7 @@ export default function LinearFunction() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           一次函数是「函数」这个大家族里的第一位成员：一个固定节奏就能讲完它的一生。
           往后你会遇到节奏本身也在变的函数（二次函数、反比例函数），

@@ -233,7 +233,7 @@ function FollowSandbox() {
 export default function LinearTransformation() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           课本把矩阵介绍成一张数字表格，再配一条古怪的乘法规则——很多人背下来了，
           却从没被告知这些数字<b>在做什么</b>。答案其实非常几何：
@@ -246,7 +246,7 @@ export default function LinearTransformation() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：拨动矩阵，网格变形">
+      <Section title="核心沙盒：拨动矩阵，网格变形">
         <p>
           矩阵 <TeX math="M = \begin{bmatrix} a & c \\ b & d \end{bmatrix}" /> 的读法只有一句：
           <b>第一列 (a, b) 是红色 î 的落点，第二列 (c, d) 是绿色 ĵ 的落点</b>。
@@ -261,7 +261,7 @@ export default function LinearTransformation() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           为什么只需要 4 个数就能指挥无穷多个点？因为线性变换有铁律：
           网格线保持平行等距、原点不动。于是<b>只要知道 î 和 ĵ 去了哪里，
@@ -274,7 +274,7 @@ export default function LinearTransformation() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：向量跟着基走">
+      <Section title="动手操作：向量跟着基走">
         <p>
           任何向量都是基的组合，比如 <TeX math="\vec{v} = 1.5\hat{\imath} + 1\hat{\jmath}" />。
           变换发生时，v 别无选择，只能跟着变成 <TeX math="1.5\hat{\imath}' + 1\hat{\jmath}'" />——
@@ -288,7 +288,7 @@ export default function LinearTransformation() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="哪个矩阵能让平面「什么都不变」？它的列应该是什么？"
           hint="「什么都不变」意味着 î 和 ĵ 都留在原地。"
@@ -309,7 +309,7 @@ export default function LinearTransformation() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「矩阵乘向量是一套记忆口诀：行乘列再相加」">
           口诀没错，但它掩盖了含义。<TeX math="M\vec{v}" /> 真正在算的是：
           「v 的配方是 x 份 î 加 y 份 ĵ，现在按同样配方取 x 份新 î、y 份新 ĵ」。
@@ -324,7 +324,7 @@ export default function LinearTransformation() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -351,7 +351,7 @@ export default function LinearTransformation() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           既然一个矩阵是一次变换，那<b>连做两次变换</b>是什么？
           先旋转再剪切，合起来相当于哪一个矩阵？这就是下一页的主角——

@@ -65,13 +65,13 @@ function ZenoSandbox() {
             onClick={() => { setAuto(false); setSteps((s) => Math.min(s + 1, MAX_STEPS)); }}
             className="px-3 py-1 rounded-lg border border-indigo-400/60 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-sm hover:bg-indigo-500/20 transition-colors"
           >
-            👣 再走一半
+             再走一半
           </button>
           <button
             onClick={() => setAuto((v) => !v)}
             className="px-3 py-1 rounded-lg border border-amber-400/60 bg-amber-500/10 text-amber-700 dark:text-amber-400 text-sm hover:bg-amber-500/20 transition-colors"
           >
-            {auto ? "⏸ 暂停" : `▶ 自动播放到 ${MAX_STEPS} 步`}
+            {auto ? " 暂停" : `▶ 自动播放到 ${MAX_STEPS} 步`}
           </button>
           <span className="text-xs text-zinc-500 ml-auto">已走 {steps} 步</span>
         </div>
@@ -196,7 +196,7 @@ function SquareEater() {
 export default function SequencesLimits() {
   return (
     <>
-      <Section icon="🎯" title="为什么需要它">
+      <Section title="为什么需要它">
         <p>
           两千多年前，芝诺提出一个刁钻的问题：想走到终点，得先走一半；剩下的还得先走一半；
           再剩下的又得先走一半……<b>要完成无穷多个步骤，那不是永远到不了吗？</b>
@@ -208,7 +208,7 @@ export default function SequencesLimits() {
         </p>
       </Section>
 
-      <Section icon="🧪" title="核心沙盒：亲自走一遍芝诺的路">
+      <Section title="核心沙盒：亲自走一遍芝诺的路">
         <p>
           从 0 出发去 2。规则：每按一次按钮，走<b>剩余距离的一半</b>。
           落点依次是 1, 1.5, 1.75, 1.875, …——注意看红色的「剩余距离」条。
@@ -220,7 +220,7 @@ export default function SequencesLimits() {
         </p>
       </Section>
 
-      <Section icon="💡" title="关键直觉">
+      <Section title="关键直觉">
         <p>
           芝诺偷换了一个概念：「无穷多个步骤」不等于「无穷长的时间」。每一步花的时间也在减半，
           无穷多段时间加起来是<b>有限的</b>——就像无穷多段距离 <TeX math="1+\tfrac12+\tfrac14+\cdots" /> 加起来是 2。
@@ -233,7 +233,7 @@ export default function SequencesLimits() {
         </p>
       </Section>
 
-      <Section icon="➕" title="动手操作：把无穷和「看」出来">
+      <Section title="动手操作：把无穷和「看」出来">
         <p>
           把 <TeX math="\tfrac12+\tfrac14+\tfrac18+\cdots" /> 画成吃正方形：每一口吃掉剩下的一半。
           所有的「口」都装在面积为 1 的正方形里，所以这个无穷和不可能超过 1；
@@ -246,7 +246,7 @@ export default function SequencesLimits() {
         </p>
       </Section>
 
-      <Section icon="🤔" title="想一想">
+      <Section title="想一想">
         <Reveal
           question="项越来越小的无穷和，是不是一定收敛？比如 1 + 1/2 + 1/3 + 1/4 + …（调和级数）？"
           hint="把它分组：1/3+1/4 加起来超过多少？1/5+1/6+1/7+1/8 呢？"
@@ -273,7 +273,7 @@ export default function SequencesLimits() {
         </Reveal>
       </Section>
 
-      <Section icon="⚠️" title="常见误解">
+      <Section title="常见误解">
         <Misconception wrong="「无穷多个正数加起来，肯定是无穷大」">
           沙盒二就是反例：<TeX math="\tfrac12+\tfrac14+\tfrac18+\cdots" /> 有无穷多个正数项，
           却全部装进一个面积为 1 的正方形，和恰好是 1。无穷多个项相加，结局取决于项缩小的<b>速度</b>：
@@ -286,7 +286,7 @@ export default function SequencesLimits() {
         </Misconception>
       </Section>
 
-      <Section icon="✏️" title="自己试一试">
+      <Section title="自己试一试">
         <Quiz
           question={
             <>
@@ -313,7 +313,7 @@ export default function SequencesLimits() {
         />
       </Section>
 
-      <Section icon="🔗" title="它通向哪里">
+      <Section title="它通向哪里">
         <p>
           「差距可以任意小」这句话，到了大学会被打磨成著名的 ε-N 语言，成为极限的正式定义。
           而极限一旦站稳，微积分的两大主角就登场了：<b>导数</b>是「差距缩到极限」的斜率，
