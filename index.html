@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Math Lab：随时打开就能玩的数学直觉实验室，从小学算术到线性代数与微积分，全部可交互。" />
+    <title>Math Lab · 数学直觉实验室</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#09090b" />
+    <script>
+      // 首屏前应用主题，避免闪烁。默认深色。
+      try {
+        var s = JSON.parse(localStorage.getItem("math-lab-storage") || "{}");
+        var theme = (s.state && s.state.theme) || "dark";
+        if (theme === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

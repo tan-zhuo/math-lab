@@ -1,0 +1,306 @@
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+import type { ConceptMeta, Stage } from "../lib/types";
+
+/**
+ * 全站概念目录。新增概念 = 在这里加一条元数据 + 在 content/ 下建对应文件。
+ * file 字段是相对 content/ 的路径（不含 .tsx）。
+ */
+export const CONCEPTS: ConceptMeta[] = [
+  // ── 小学 ─────────────────────────────────────────
+  {
+    id: "number-sense",
+    title: "数是什么：数感与十进制",
+    essence: "数不是符号，是「多少」的感觉；十进制是给大数「打包」的办法。",
+    stage: "primary",
+    order: 1,
+    dependsOn: [],
+    keywords: ["数感", "十进制", "位值", "计数", "进位"],
+    file: "primary/number-sense",
+  },
+  {
+    id: "multiplication-area",
+    title: "乘法就是面积",
+    essence: "3×4 不是背出来的，是一个 3 行 4 列的方块阵，也是一块长方形的面积。",
+    stage: "primary",
+    order: 2,
+    dependsOn: ["number-sense"],
+    keywords: ["乘法", "面积", "阵列", "交换律", "分配律"],
+    file: "primary/multiplication-area",
+  },
+  {
+    id: "fraction-essence",
+    title: "分数的本质",
+    essence: "分数不是两个数摞在一起，而是「把 1 切开后取几份」——它自己就是一个数。",
+    stage: "primary",
+    order: 3,
+    dependsOn: ["number-sense"],
+    keywords: ["分数", "等分", "通分", "数轴", "比较"],
+    file: "primary/fraction-essence",
+  },
+  {
+    id: "shapes-symmetry",
+    title: "图形与对称",
+    essence: "图形的「好看」是有数学原因的：对折能重合，转一转还是它自己。",
+    stage: "primary",
+    order: 4,
+    dependsOn: [],
+    keywords: ["图形", "对称", "轴对称", "旋转", "空间"],
+    file: "primary/shapes-symmetry",
+  },
+  {
+    id: "chance-intro",
+    title: "可能性：运气也有规律",
+    essence: "转盘转一次没法预测，转一千次却出奇地守规矩——这就是可能性的秘密。",
+    stage: "primary",
+    order: 5,
+    dependsOn: [],
+    keywords: ["可能性", "概率", "统计", "转盘", "随机"],
+    file: "primary/chance-intro",
+  },
+
+  // ── 初中 ─────────────────────────────────────────
+  {
+    id: "number-line",
+    title: "数轴：给所有数安排座位",
+    essence: "负数不是「欠的数」这么简单——数轴让每个数都有位置，加减变成左右移动。",
+    stage: "junior",
+    order: 1,
+    dependsOn: ["number-sense"],
+    keywords: ["数轴", "负数", "有理数", "绝对值", "相反数"],
+    file: "junior/number-line",
+  },
+  {
+    id: "equation-balance",
+    title: "方程就是天平",
+    essence: "解方程不是套步骤，是保持天平平衡：两边同时做同样的事，x 就会自己现身。",
+    stage: "junior",
+    order: 2,
+    dependsOn: ["number-line"],
+    keywords: ["方程", "天平", "等式", "移项", "未知数"],
+    file: "junior/equation-balance",
+  },
+  {
+    id: "linear-function",
+    title: "一次函数：变化的节奏",
+    essence: "y = kx + b 是一台机器：k 是变化的快慢，b 是出发的位置。",
+    stage: "junior",
+    order: 3,
+    dependsOn: ["equation-balance", "number-line"],
+    keywords: ["一次函数", "斜率", "截距", "图像", "正比例"],
+    file: "junior/linear-function",
+  },
+  {
+    id: "geometric-transform",
+    title: "几何变换：图形的运动",
+    essence: "全等就是「搬得动」，相似就是「缩放得像」——变换是看几何的第二双眼睛。",
+    stage: "junior",
+    order: 4,
+    dependsOn: ["shapes-symmetry"],
+    keywords: ["平移", "旋转", "轴对称", "全等", "相似", "变换"],
+    file: "junior/geometric-transform",
+  },
+  {
+    id: "pythagorean",
+    title: "勾股定理：三个正方形的秘密",
+    essence: "a²+b²=c² 说的不是数字戏法，而是直角边上两个正方形恰好拼成斜边上那个。",
+    stage: "junior",
+    order: 5,
+    dependsOn: ["multiplication-area", "shapes-symmetry"],
+    keywords: ["勾股定理", "直角三角形", "面积证明", "距离"],
+    file: "junior/pythagorean",
+  },
+
+  // ── 高中 ─────────────────────────────────────────
+  {
+    id: "function-transform",
+    title: "函数变换：图像的平移与伸缩",
+    essence: "f(x)+2、f(x+2)、2f(x)、f(2x)——四种改法，四种完全不同的图像运动。",
+    stage: "senior",
+    order: 1,
+    dependsOn: ["linear-function"],
+    keywords: ["函数", "平移", "伸缩", "图像变换", "复合"],
+    file: "senior/function-transform",
+  },
+  {
+    id: "trig-circle",
+    title: "三角函数：圆上的影子",
+    essence: "sin 和 cos 不是三角形专属——它们是一个点绕圆转动时，影子上下左右的舞蹈。",
+    stage: "senior",
+    order: 2,
+    dependsOn: ["pythagorean", "function-transform"],
+    keywords: ["三角函数", "单位圆", "正弦", "余弦", "周期"],
+    file: "senior/trig-circle",
+  },
+  {
+    id: "sequences-limits",
+    title: "数列与极限萌芽",
+    essence: "一步走一半，永远走不到？极限告诉你：无限多步加起来，可以是一个有限的数。",
+    stage: "senior",
+    order: 3,
+    dependsOn: ["number-line"],
+    keywords: ["数列", "极限", "无穷", "收敛", "等比"],
+    file: "senior/sequences-limits",
+  },
+  {
+    id: "vectors-space",
+    title: "空间向量初步",
+    essence: "从平面到空间只差一个坐标——向量让立体几何从「想象力比赛」变成计算。",
+    stage: "senior",
+    order: 4,
+    dependsOn: ["pythagorean", "number-line"],
+    keywords: ["向量", "空间", "立体几何", "坐标", "3D"],
+    file: "senior/vectors-space",
+  },
+
+  // ── 大学 · 线性代数 ──────────────────────────────
+  {
+    id: "vector-essence",
+    title: "向量的本质",
+    essence: "向量不是一列数字，是空间里一支可以自由平移的箭——数字只是它的地址。",
+    stage: "university",
+    subPath: "linear-algebra",
+    order: 1,
+    dependsOn: ["vectors-space"],
+    keywords: ["向量", "线性代数", "箭头", "坐标", "加法", "数乘"],
+    file: "university/linear-algebra/vector-essence",
+  },
+  {
+    id: "linear-combination",
+    title: "线性组合与张成空间",
+    essence: "两支箭的伸缩相加，能到达哪里？答案定义了「张成」——线性代数的活动范围。",
+    stage: "university",
+    subPath: "linear-algebra",
+    order: 2,
+    dependsOn: ["vector-essence"],
+    keywords: ["线性组合", "张成", "span", "基", "线性相关"],
+    file: "university/linear-algebra/linear-combination",
+  },
+  {
+    id: "linear-transformation",
+    title: "线性变换：矩阵在做什么",
+    essence: "矩阵不是数字表格，是一份「空间搬家指南」：它把整张网格拉伸、旋转、翻转。",
+    stage: "university",
+    subPath: "linear-algebra",
+    order: 3,
+    dependsOn: ["linear-combination"],
+    keywords: ["矩阵", "线性变换", "网格", "基向量", "映射"],
+    file: "university/linear-algebra/linear-transformation",
+  },
+  {
+    id: "matrix-composition",
+    title: "矩阵乘法 = 变换的接力",
+    essence: "矩阵相乘不是格子游戏，是两次空间变换先后发生——所以顺序不能换。",
+    stage: "university",
+    subPath: "linear-algebra",
+    order: 4,
+    dependsOn: ["linear-transformation"],
+    keywords: ["矩阵乘法", "复合", "变换", "不可交换"],
+    file: "university/linear-algebra/matrix-composition",
+  },
+  {
+    id: "determinant",
+    title: "行列式：面积的缩放率",
+    essence: "行列式是变换的「体检报告」：空间被放大几倍？有没有被翻面？有没有被压扁？",
+    stage: "university",
+    subPath: "linear-algebra",
+    order: 5,
+    dependsOn: ["linear-transformation"],
+    keywords: ["行列式", "面积", "缩放", "定向", "退化"],
+    file: "university/linear-algebra/determinant",
+  },
+  {
+    id: "eigen",
+    title: "特征向量：变换中不转向的方向",
+    essence: "空间被搅动时，有些方向只被拉伸、不被扭转——抓住它们，就抓住了变换的骨架。",
+    stage: "university",
+    subPath: "linear-algebra",
+    order: 6,
+    dependsOn: ["linear-transformation", "determinant"],
+    keywords: ["特征向量", "特征值", "eigenvector", "不变方向"],
+    file: "university/linear-algebra/eigen",
+  },
+
+  // ── 大学 · 微积分 ────────────────────────────────
+  {
+    id: "limit-intuition",
+    title: "极限：无限逼近的艺术",
+    essence: "极限不问「到没到」，只问「越来越接近谁」——这是微积分全部大厦的地基。",
+    stage: "university",
+    subPath: "calculus",
+    order: 1,
+    dependsOn: ["sequences-limits"],
+    keywords: ["极限", "逼近", "epsilon", "连续", "微积分"],
+    file: "university/calculus/limit-intuition",
+  },
+  {
+    id: "derivative",
+    title: "导数的多重意义",
+    essence: "导数同时是：曲线的坡度、变化的快慢、最好的直线近似——三张面孔，一个本质。",
+    stage: "university",
+    subPath: "calculus",
+    order: 2,
+    dependsOn: ["limit-intuition", "linear-function"],
+    keywords: ["导数", "切线", "斜率", "变化率", "线性近似"],
+    file: "university/calculus/derivative",
+  },
+  {
+    id: "integral",
+    title: "积分：累积的艺术",
+    essence: "积分是无数薄片的总和；它和求导互为逆运算，是微积分最美的惊喜。",
+    stage: "university",
+    subPath: "calculus",
+    order: 3,
+    dependsOn: ["derivative"],
+    keywords: ["积分", "面积", "黎曼和", "累积", "微积分基本定理"],
+    file: "university/calculus/integral",
+  },
+  {
+    id: "gradient",
+    title: "梯度：曲面上最陡的方向",
+    essence: "站在山坡上，梯度指向最陡的上坡——机器学习的「下山」就是反着它走。",
+    stage: "university",
+    subPath: "calculus",
+    order: 4,
+    dependsOn: ["derivative", "vectors-space"],
+    keywords: ["梯度", "偏导数", "曲面", "梯度下降", "3D", "优化"],
+    file: "university/calculus/gradient",
+  },
+];
+
+// ── 组件按需加载 ───────────────────────────────────
+const modules = import.meta.glob("./**/*.tsx") as Record<
+  string,
+  () => Promise<{ default: ComponentType }>
+>;
+
+const componentCache = new Map<string, LazyExoticComponent<ComponentType>>();
+
+/** 按概念取其内容组件（懒加载）；文件缺失时返回 null。 */
+export function conceptComponent(
+  meta: ConceptMeta
+): LazyExoticComponent<ComponentType> | null {
+  const key = `./${meta.file}.tsx`;
+  const loader = modules[key];
+  if (!loader) return null;
+  let comp = componentCache.get(key);
+  if (!comp) {
+    comp = lazy(loader);
+    componentCache.set(key, comp);
+  }
+  return comp;
+}
+
+export const conceptById = new Map(CONCEPTS.map((c) => [c.id, c]));
+
+export function conceptsOfStage(stage: Stage): ConceptMeta[] {
+  return CONCEPTS.filter((c) => c.stage === stage).sort((a, b) => {
+    if (a.subPath !== b.subPath)
+      return (a.subPath ?? "").localeCompare(b.subPath ?? "");
+    return a.order - b.order;
+  });
+}
+
+/** 全站顺序（用于上一个/下一个导航） */
+export const ORDERED: ConceptMeta[] = (
+  ["primary", "junior", "senior", "university"] as Stage[]
+).flatMap(conceptsOfStage);

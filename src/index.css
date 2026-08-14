@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased;
+}
+
+/* KaTeX 在深色模式下继承文字颜色 */
+.katex {
+  font-size: 1.05em;
+}
+
+/* 自定义滑块样式 */
+input[type="range"] {
+  @apply appearance-none h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700 cursor-pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 rounded-full bg-indigo-500 hover:bg-indigo-400 transition-colors;
+}
+
+::selection {
+  @apply bg-indigo-500/30;
+}

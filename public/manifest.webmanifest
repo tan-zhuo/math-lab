@@ -1,0 +1,19 @@
+{
+  "name": "Math Lab · 数学直觉实验室",
+  "short_name": "Math Lab",
+  "description": "从小学算术到线性代数与微积分，全部可交互的数学直觉训练平台。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
