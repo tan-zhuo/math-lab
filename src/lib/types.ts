@@ -1,4 +1,9 @@
-export type Stage = "primary" | "junior" | "senior" | "university";
+export type Stage =
+  | "primary"
+  | "junior"
+  | "senior"
+  | "university"
+  | "graduate";
 
 /** 用户对一个概念的掌握程度：0 未标记 / 1 了解 / 2 有感觉 / 3 掌握 */
 export type MasteryLevel = 0 | 1 | 2 | 3;
@@ -58,11 +63,20 @@ export const STAGE_INFO: Record<
     subtitle: "线性代数、微积分、概率与优化直觉",
     color: "violet",
   },
+  graduate: {
+    title: "研究生 · 博士",
+    subtitle: "分析、代数、几何拓扑与随机过程的深水区",
+    color: "rose",
+  },
 };
 
-/** 大学阶段子路径的显示名 */
+/** 大学/研究生阶段子路径的显示名 */
 export const SUBPATH_TITLES: Record<string, string> = {
   "linear-algebra": "线性代数",
   calculus: "微积分与分析",
   probability: "概率与随机",
+  analysis: "分析学",
+  algebra: "代数",
+  "geometry-topology": "几何与拓扑",
+  stochastics: "随机过程",
 };

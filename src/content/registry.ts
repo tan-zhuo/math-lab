@@ -361,6 +361,102 @@ export const CONCEPTS: ConceptMeta[] = [
     keywords: ["贝叶斯", "条件概率", "先验", "后验", "假阳性", "基率谬误"],
     file: "university/probability/bayes-intuition",
   },
+
+  // ── 研究生 · 分析学 ──────────────────────────────
+  {
+    id: "lebesgue-integral",
+    title: "勒贝格积分：换个方向切面积",
+    essence: "黎曼按定义域竖着切，勒贝格按值域横着切——于是狄利克雷那样的怪函数也能积了。",
+    stage: "graduate",
+    subPath: "analysis",
+    order: 1,
+    dependsOn: ["integral", "limit-intuition"],
+    keywords: ["勒贝格", "测度", "黎曼积分", "狄利克雷函数", "零测集", "单调收敛"],
+    file: "graduate/analysis/lebesgue-integral",
+  },
+  {
+    id: "hilbert-fourier",
+    title: "希尔伯特空间：函数也是向量",
+    essence: "把函数当向量、积分当点积，傅里叶级数就成了「向坐标轴投影」——巴塞尔问题顺手告破。",
+    stage: "graduate",
+    subPath: "analysis",
+    order: 2,
+    dependsOn: ["dot-product", "taylor-series", "trig-circle"],
+    keywords: ["希尔伯特空间", "傅里叶级数", "正交基", "内积", "Parseval", "巴塞尔问题"],
+    file: "graduate/analysis/hilbert-fourier",
+  },
+  {
+    id: "complex-analytic",
+    title: "复分析：解析函数的刚性",
+    essence: "复可导远比实可导苛刻：局部知道一点，整体全被锁死——柯西积分公式是这份刚性的引擎。",
+    stage: "graduate",
+    subPath: "analysis",
+    order: 3,
+    dependsOn: ["taylor-series", "trig-circle"],
+    keywords: ["复分析", "解析函数", "共形映射", "柯西积分", "刘维尔", "代数基本定理"],
+    file: "graduate/analysis/complex-analytic",
+  },
+
+  // ── 研究生 · 代数 ────────────────────────────────
+  {
+    id: "group-symmetry",
+    title: "群论：对称的代数",
+    essence: "群不是集合加运算的官样定义——它是「所有对称操作」的清单，乘法就是接连做两次。",
+    stage: "graduate",
+    subPath: "algebra",
+    order: 1,
+    dependsOn: ["geometric-transform", "matrix-composition"],
+    keywords: ["群论", "对称", "二面体群", "拉格朗日定理", "置换", "凯莱表"],
+    file: "graduate/algebra/group-symmetry",
+  },
+
+  // ── 研究生 · 几何与拓扑 ──────────────────────────
+  {
+    id: "gauss-curvature",
+    title: "高斯曲率与绝妙定理",
+    essence: "曲率是内在的：住在曲面里的蚂蚁不用探头也能量出弯曲——所以地图永远画不平。",
+    stage: "graduate",
+    subPath: "geometry-topology",
+    order: 1,
+    dependsOn: ["gradient", "vectors-space"],
+    keywords: ["高斯曲率", "绝妙定理", "微分几何", "测地线", "Gauss-Bonnet", "地图投影"],
+    file: "graduate/geometry-topology/gauss-curvature",
+  },
+  {
+    id: "euler-topology",
+    title: "拓扑：橡皮泥几何与欧拉示性数",
+    essence: "拓扑只认「怎么连」不认「多长多直」——V−E+F 这个数，怎么揉捏都不变。",
+    stage: "graduate",
+    subPath: "geometry-topology",
+    order: 2,
+    dependsOn: ["shapes-symmetry"],
+    keywords: ["拓扑", "欧拉示性数", "正多面体", "亏格", "七桥问题", "不变量"],
+    file: "graduate/geometry-topology/euler-topology",
+  },
+
+  // ── 研究生 · 随机过程 ────────────────────────────
+  {
+    id: "brownian-clt",
+    title: "中心极限定理与布朗运动",
+    essence: "无数独立小扰动叠加，钟形曲线必然浮现；把随机游走越走越细，就走成了布朗运动。",
+    stage: "graduate",
+    subPath: "stochastics",
+    order: 1,
+    dependsOn: ["expectation-lln", "integral"],
+    keywords: ["中心极限定理", "正态分布", "随机游走", "布朗运动", "高尔顿板", "√n"],
+    file: "graduate/stochastics/brownian-clt",
+  },
+  {
+    id: "markov-chains",
+    title: "马尔可夫链：遗忘过去的随机",
+    essence: "只看现在、不问来路的随机系统，长跑之后必被平稳分布接管——那是转移矩阵的特征向量。",
+    stage: "graduate",
+    subPath: "stochastics",
+    order: 2,
+    dependsOn: ["eigen", "expectation-lln"],
+    keywords: ["马尔可夫链", "转移矩阵", "平稳分布", "赌徒破产", "首达时间", "PageRank"],
+    file: "graduate/stochastics/markov-chains",
+  },
 ];
 
 // ── 组件按需加载 ───────────────────────────────────
@@ -398,5 +494,5 @@ export function conceptsOfStage(stage: Stage): ConceptMeta[] {
 
 /** 全站顺序（用于上一个/下一个导航） */
 export const ORDERED: ConceptMeta[] = (
-  ["primary", "junior", "senior", "university"] as Stage[]
+  ["primary", "junior", "senior", "university", "graduate"] as Stage[]
 ).flatMap(conceptsOfStage);

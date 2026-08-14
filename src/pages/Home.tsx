@@ -3,13 +3,20 @@ import { CONCEPTS, conceptById, conceptsOfStage } from "../content/registry";
 import { useAppStore } from "../lib/store";
 import { STAGE_INFO, statusOf, type Stage } from "../lib/types";
 
-const STAGES: Stage[] = ["primary", "junior", "senior", "university"];
+const STAGES: Stage[] = [
+  "primary",
+  "junior",
+  "senior",
+  "university",
+  "graduate",
+];
 
 const STAGE_ACCENT: Record<Stage, string> = {
   primary: "from-amber-500/15 to-orange-500/5 hover:border-amber-400",
   junior: "from-emerald-500/15 to-teal-500/5 hover:border-emerald-400",
   senior: "from-sky-500/15 to-blue-500/5 hover:border-sky-400",
   university: "from-violet-500/15 to-purple-500/5 hover:border-violet-400",
+  graduate: "from-rose-500/15 to-pink-500/5 hover:border-rose-400",
 };
 
 export function Home() {
