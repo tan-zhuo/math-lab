@@ -3,7 +3,9 @@ export type Stage =
   | "junior"
   | "senior"
   | "university"
-  | "graduate";
+  | "graduate"
+  | "olympiad"
+  | "frontier";
 
 /** 用户对一个概念的掌握程度：0 未标记 / 1 了解 / 2 有感觉 / 3 掌握 */
 export type MasteryLevel = 0 | 1 | 2 | 3;
@@ -67,6 +69,16 @@ export const STAGE_INFO: Record<
     title: "研究生 · 博士",
     subtitle: "分析、代数、几何拓扑与随机过程的深水区",
     color: "rose",
+  },
+  olympiad: {
+    title: "奥数专题",
+    subtitle: "竞赛不靠刷题，靠这几套「看穿问题」的思想",
+    color: "orange",
+  },
+  frontier: {
+    title: "前沿专题",
+    subtitle: "今天的数学家在想什么：素数、算法、密码、高维与形状",
+    color: "cyan",
   },
 };
 

@@ -11,12 +11,17 @@ const STAGES: Stage[] = [
   "graduate",
 ];
 
+/** 不按学段排、可以随时插进来玩的两条专题线 */
+const SIDE_TRACKS: Stage[] = ["olympiad", "frontier"];
+
 const STAGE_ACCENT: Record<Stage, string> = {
   primary: "from-amber-500/15 to-orange-500/5 hover:border-amber-400",
   junior: "from-emerald-500/15 to-teal-500/5 hover:border-emerald-400",
   senior: "from-sky-500/15 to-blue-500/5 hover:border-sky-400",
   university: "from-violet-500/15 to-purple-500/5 hover:border-violet-400",
   graduate: "from-rose-500/15 to-pink-500/5 hover:border-rose-400",
+  olympiad: "from-orange-500/15 to-red-500/5 hover:border-orange-400",
+  frontier: "from-cyan-500/15 to-teal-500/5 hover:border-cyan-400",
 };
 
 export function Home() {
@@ -104,6 +109,37 @@ export function Home() {
                 {started > 0
                   ? `已掌握 ${pct}% · ${started} 个概念在学`
                   : `${list.length} 个概念等你探索`}
+              </p>
+            </Link>
+          );
+        })}
+      </section>
+
+      {/* 两条专题线 */}
+      <section className="mt-4 grid sm:grid-cols-2 gap-4">
+        {SIDE_TRACKS.map((stage) => {
+          const info = STAGE_INFO[stage];
+          const list = conceptsOfStage(stage);
+          const mastered = list.filter(
+            (c) => statusOf(progress[c.id]) === "mastered"
+          ).length;
+          return (
+            <Link
+              key={stage}
+              to={`/${stage}`}
+              className={`rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-br ${STAGE_ACCENT[stage]} p-5 transition-colors`}
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <h2 className="text-lg font-bold">{info.title}</h2>
+                <span className="text-xs font-mono text-zinc-500">
+                  {mastered}/{list.length}
+                </span>
+              </div>
+              <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                {info.subtitle}
+              </p>
+              <p className="mt-2 text-xs text-zinc-500">
+                独立专题，学到哪一级都可以随时进来玩
               </p>
             </Link>
           );

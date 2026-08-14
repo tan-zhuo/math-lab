@@ -16,6 +16,8 @@ const NAV = [
   { to: "/senior", label: "高中" },
   { to: "/university", label: "大学" },
   { to: "/graduate", label: "研究生" },
+  { to: "/olympiad", label: "奥数" },
+  { to: "/frontier", label: "前沿" },
 ];
 
 export default function App() {
@@ -111,6 +113,8 @@ export default function App() {
             path="/graduate/:subPath"
             element={<StagePage stage="graduate" />}
           />
+          <Route path="/olympiad" element={<StagePage stage="olympiad" />} />
+          <Route path="/frontier" element={<StagePage stage="frontier" />} />
           <Route path="/concept/:id" element={<ConceptPage />} />
           <Route path="/lab/:id" element={<LabPage />} />
           <Route path="/settings" element={<SettingsPage />} />
