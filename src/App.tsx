@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { Home } from "./pages/Home";
 import { StagePage } from "./pages/StagePage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -7,35 +7,39 @@ import { LabPage } from "./pages/LabPage";
 import { LadderPage } from "./pages/LadderPage";
 import { ConceptPage } from "./components/ConceptPage";
 import { SearchDialog } from "./components/SearchDialog";
+import { Header } from "./components/Header";
 import { useAppStore } from "./lib/store";
-
-const NAV = [
-  { to: "/path", label: "学习阶梯" },
-  { to: "/primary", label: "小学" },
-  { to: "/junior", label: "初中" },
-  { to: "/senior", label: "高中" },
-  { to: "/university", label: "大学" },
-  { to: "/graduate", label: "研究生" },
-  { to: "/olympiad", label: "奥数" },
-  { to: "/frontier", label: "前沿" },
-];
 
 export default function App() {
   const theme = useAppStore((s) => s.theme);
-  const toggleTheme = useAppStore((s) => s.toggleTheme);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
+  // 应用主题；选了「跟随系统」就监听系统变化
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const apply = () => {
+      const dark = theme === "system" ? !mq.matches : theme === "dark";
+      document.documentElement.classList.toggle("dark", dark);
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", dark ? "#09090b" : "#fafafa");
+    };
+    apply();
+    if (theme !== "system") return;
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
   }, [theme]);
 
-  // 全局快捷键：/ 打开搜索
+  // 全局快捷键：/ 或 Cmd/Ctrl+K 打开搜索
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      if (/INPUT|TEXTAREA|SELECT/.test(target.tagName)) return;
-      if (e.key === "/") {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(target.tagName);
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setSearchOpen(true);
+      } else if (e.key === "/" && !typing) {
         e.preventDefault();
         setSearchOpen(true);
       }
@@ -48,53 +52,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/80 backdrop-blur">
-        <nav className="max-w-5xl mx-auto px-4 h-14 flex items-center gap-1">
-          <NavLink to="/" className="font-bold text-lg mr-4 shrink-0">
-            Math Lab
-          </NavLink>
-          <div className="flex gap-1 overflow-x-auto">
-            {NAV.map((n) => (
-              <NavLink
-                key={n.to}
-                to={n.to}
-                className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-lg text-sm transition-colors whitespace-nowrap ${
-                    isActive
-                      ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-medium"
-                      : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800"
-                  }`
-                }
-              >
-                {n.label}
-              </NavLink>
-            ))}
-          </div>
-          <div className="ml-auto flex items-center gap-1">
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="px-3 py-1.5 rounded-lg text-sm text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
-              title="搜索（快捷键 /）"
-            >
-              搜索
-            </button>
-            <button
-              onClick={toggleTheme}
-              className="px-2.5 py-1.5 rounded-lg text-sm text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
-              title="切换主题"
-            >
-              {theme === "dark" ? "浅色" : "深色"}
-            </button>
-            <NavLink
-              to="/settings"
-              className="px-2.5 py-1.5 rounded-lg text-sm text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
-              title="设置"
-            >
-              设置
-            </NavLink>
-          </div>
-        </nav>
-      </header>
+      <Header onOpenSearch={() => setSearchOpen(true)} />
 
       <main className="flex-1">
         <Routes>

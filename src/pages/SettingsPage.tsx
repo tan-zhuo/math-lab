@@ -1,11 +1,11 @@
 import { useState } from "react";
+import { ThemeSegmented } from "../components/ThemeControl";
 import { useAppStore } from "../lib/store";
 import { CONCEPTS } from "../content/registry";
 import { statusOf } from "../lib/types";
 
 export function SettingsPage() {
-  const { theme, toggleTheme, progress, bookmarks, resetProgress } =
-    useAppStore();
+  const { progress, bookmarks, resetProgress } = useAppStore();
   const [confirming, setConfirming] = useState(false);
 
   const mastered = CONCEPTS.filter(
@@ -33,19 +33,12 @@ export function SettingsPage() {
       <h1 className="text-3xl font-bold mb-8">设置</h1>
 
       <section className="space-y-6">
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 flex items-center justify-between">
-          <div>
-            <h2 className="font-bold">主题</h2>
-            <p className="text-sm text-zinc-500 mt-1">
-              当前：{theme === "dark" ? "深色（默认）" : "浅色"}
-            </p>
-          </div>
-          <button
-            onClick={toggleTheme}
-            className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-indigo-400 transition-colors"
-          >
-            {theme === "dark" ? "切到浅色" : "切到深色"}
-          </button>
+        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5">
+          <h2 className="font-bold">主题</h2>
+          <p className="text-sm text-zinc-500 mt-1 mb-4">
+            默认深色。选「跟随系统」后会随你的系统设置自动切换。
+          </p>
+          <ThemeSegmented />
         </div>
 
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5">
