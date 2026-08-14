@@ -1,5 +1,5 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from "react";
-import type { ConceptMeta, Stage } from "../lib/types";
+import { SUBPATH_ORDER, type ConceptMeta, type Stage } from "../lib/types";
 
 /**
  * 全站概念目录。新增概念 = 在这里加一条元数据 + 在 content/ 下建对应文件。
@@ -80,22 +80,42 @@ export const CONCEPTS: ConceptMeta[] = [
     file: "junior/number-line",
   },
   {
+    id: "letter-algebra",
+    title: "用字母代替数：代数的第一步",
+    essence: "算术是算出答案，代数是先给不知道的数起个名字——从此你能写下「关系」，而不只是「结果」。",
+    stage: "junior",
+    order: 2,
+    dependsOn: ["number-line", "multiplication-area"],
+    keywords: ["代数", "字母", "未知数", "代数式", "合并同类项", "分配律"],
+    file: "junior/letter-algebra",
+  },
+  {
     id: "equation-balance",
     title: "方程就是天平",
     essence: "解方程不是套步骤，是保持天平平衡：两边同时做同样的事，x 就会自己现身。",
     stage: "junior",
-    order: 2,
-    dependsOn: ["number-line"],
+    order: 3,
+    dependsOn: ["letter-algebra"],
     keywords: ["方程", "天平", "等式", "移项", "未知数"],
     file: "junior/equation-balance",
+  },
+  {
+    id: "function-machine",
+    title: "函数是什么：输入输出的机器",
+    essence: "函数就是一台机器：丢一个数进去，吐一个数出来，同一个输入永远给同一个输出。",
+    stage: "junior",
+    order: 4,
+    dependsOn: ["letter-algebra"],
+    keywords: ["函数", "映射", "输入", "输出", "定义域", "对应"],
+    file: "junior/function-machine",
   },
   {
     id: "linear-function",
     title: "一次函数：变化的节奏",
     essence: "y = kx + b 是一台机器：k 是变化的快慢，b 是出发的位置。",
     stage: "junior",
-    order: 3,
-    dependsOn: ["equation-balance", "number-line"],
+    order: 5,
+    dependsOn: ["function-machine", "equation-balance"],
     keywords: ["一次函数", "斜率", "截距", "图像", "正比例"],
     file: "junior/linear-function",
   },
@@ -104,7 +124,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "二次函数：抛物线的心脏",
     essence: "y = ax²+bx+c 不是三个系数的堆砌——a 管开口，顶点是它的心脏，对称是它的天性。",
     stage: "junior",
-    order: 4,
+    order: 6,
     dependsOn: ["linear-function"],
     keywords: ["二次函数", "抛物线", "顶点", "对称轴", "开口", "配方"],
     file: "junior/quadratic-function",
@@ -114,7 +134,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "几何变换：图形的运动",
     essence: "全等就是「搬得动」，相似就是「缩放得像」——变换是看几何的第二双眼睛。",
     stage: "junior",
-    order: 5,
+    order: 7,
     dependsOn: ["shapes-symmetry"],
     keywords: ["平移", "旋转", "轴对称", "全等", "相似", "变换"],
     file: "junior/geometric-transform",
@@ -124,7 +144,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "勾股定理：三个正方形的秘密",
     essence: "a²+b²=c² 说的不是数字戏法，而是直角边上两个正方形恰好拼成斜边上那个。",
     stage: "junior",
-    order: 6,
+    order: 8,
     dependsOn: ["multiplication-area", "shapes-symmetry"],
     keywords: ["勾股定理", "直角三角形", "面积证明", "距离"],
     file: "junior/pythagorean",
@@ -134,7 +154,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "概率初步：把所有可能摊开数",
     essence: "概率不靠感觉，靠数：把每种可能都摊在桌上，数一数你要的占几份。",
     stage: "junior",
-    order: 7,
+    order: 9,
     dependsOn: ["chance-intro", "fraction-essence"],
     keywords: ["概率", "树状图", "等可能", "样本空间", "骰子", "列举"],
     file: "junior/probability-tree",
@@ -142,12 +162,22 @@ export const CONCEPTS: ConceptMeta[] = [
 
   // ── 高中 ─────────────────────────────────────────
   {
+    id: "combinatorics-counting",
+    title: "计数：有多少种可能",
+    essence: "分步就相乘、分类就相加；讲顺序用排列，不讲顺序用组合——数清楚了，概率才算得准。",
+    stage: "senior",
+    order: 1,
+    dependsOn: ["probability-tree"],
+    keywords: ["计数", "排列", "组合", "乘法原理", "加法原理", "阶乘"],
+    file: "senior/combinatorics-counting",
+  },
+  {
     id: "function-transform",
     title: "函数变换：图像的平移与伸缩",
     essence: "f(x)+2、f(x+2)、2f(x)、f(2x)——四种改法，四种完全不同的图像运动。",
     stage: "senior",
-    order: 1,
-    dependsOn: ["linear-function"],
+    order: 2,
+    dependsOn: ["linear-function", "function-machine"],
     keywords: ["函数", "平移", "伸缩", "图像变换", "复合"],
     file: "senior/function-transform",
   },
@@ -156,7 +186,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "指数与对数：增长的语言",
     essence: "指数是「乘出来的增长」，对数是它的倒影：问的不是多少，而是翻了几番。",
     stage: "senior",
-    order: 2,
+    order: 3,
     dependsOn: ["function-transform", "quadratic-function"],
     keywords: ["指数", "对数", "增长", "翻倍", "半衰期", "复利"],
     file: "senior/exp-log",
@@ -166,7 +196,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "三角函数：圆上的影子",
     essence: "sin 和 cos 不是三角形专属——它们是一个点绕圆转动时，影子上下左右的舞蹈。",
     stage: "senior",
-    order: 3,
+    order: 4,
     dependsOn: ["pythagorean", "function-transform"],
     keywords: ["三角函数", "单位圆", "正弦", "余弦", "周期"],
     file: "senior/trig-circle",
@@ -176,7 +206,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "数列与极限萌芽",
     essence: "一步走一半，永远走不到？极限告诉你：无限多步加起来，可以是一个有限的数。",
     stage: "senior",
-    order: 4,
+    order: 5,
     dependsOn: ["number-line"],
     keywords: ["数列", "极限", "无穷", "收敛", "等比"],
     file: "senior/sequences-limits",
@@ -186,7 +216,7 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "解析几何：用方程驯服曲线",
     essence: "圆和椭圆不是画出来的，是「距离规则」长出来的——坐标把几何变成代数。",
     stage: "senior",
-    order: 5,
+    order: 6,
     dependsOn: ["pythagorean", "function-transform"],
     keywords: ["解析几何", "圆", "椭圆", "距离", "轨迹", "坐标", "圆锥曲线"],
     file: "senior/analytic-geometry",
@@ -196,10 +226,45 @@ export const CONCEPTS: ConceptMeta[] = [
     title: "空间向量初步",
     essence: "从平面到空间只差一个坐标——向量让立体几何从「想象力比赛」变成计算。",
     stage: "senior",
-    order: 6,
+    order: 7,
     dependsOn: ["pythagorean", "number-line"],
     keywords: ["向量", "空间", "立体几何", "坐标", "3D"],
     file: "senior/vectors-space",
+  },
+
+  // ── 大学 · 数学基础（通向抽象数学的三级台阶）────
+  {
+    id: "set-map-basics",
+    title: "集合与映射：数学的通用语",
+    essence: "现代数学只用两个词说话：一堆东西（集合），和从这堆指到那堆的箭（映射）。",
+    stage: "university",
+    subPath: "foundations",
+    order: 1,
+    dependsOn: ["function-machine"],
+    keywords: ["集合", "映射", "函数", "单射", "满射", "一一对应", "交并补"],
+    file: "university/foundations/set-map-basics",
+  },
+  {
+    id: "proof-methods",
+    title: "证明的方法：从算对到说服",
+    essence: "中学数学要你算对，大学数学要你说服人——反证、归纳、举反例，就是换的那副脑子。",
+    stage: "university",
+    subPath: "foundations",
+    order: 2,
+    dependsOn: ["set-map-basics", "letter-algebra"],
+    keywords: ["证明", "反证法", "数学归纳法", "反例", "充分必要", "逻辑"],
+    file: "university/foundations/proof-methods",
+  },
+  {
+    id: "infinity-countable",
+    title: "无穷也分大小：可数与不可数",
+    essence: "整数和分数能排队报数，实数排不了——同样是无穷，后者是货真价实的更大。",
+    stage: "university",
+    subPath: "foundations",
+    order: 3,
+    dependsOn: ["proof-methods", "sequences-limits"],
+    keywords: ["无穷", "可数", "不可数", "对角线论证", "康托", "基数", "希尔伯特旅馆"],
+    file: "university/foundations/infinity-countable",
   },
 
   // ── 大学 · 线性代数 ──────────────────────────────
@@ -370,7 +435,7 @@ export const CONCEPTS: ConceptMeta[] = [
     stage: "graduate",
     subPath: "analysis",
     order: 1,
-    dependsOn: ["integral", "limit-intuition"],
+    dependsOn: ["integral", "infinity-countable"],
     keywords: ["勒贝格", "测度", "黎曼积分", "狄利克雷函数", "零测集", "单调收敛"],
     file: "graduate/analysis/lebesgue-integral",
   },
@@ -486,8 +551,12 @@ export const conceptById = new Map(CONCEPTS.map((c) => [c.id, c]));
 
 export function conceptsOfStage(stage: Stage): ConceptMeta[] {
   return CONCEPTS.filter((c) => c.stage === stage).sort((a, b) => {
-    if (a.subPath !== b.subPath)
+    if (a.subPath !== b.subPath) {
+      const oa = SUBPATH_ORDER[a.subPath ?? ""] ?? 99;
+      const ob = SUBPATH_ORDER[b.subPath ?? ""] ?? 99;
+      if (oa !== ob) return oa - ob;
       return (a.subPath ?? "").localeCompare(b.subPath ?? "");
+    }
     return a.order - b.order;
   });
 }

@@ -72,6 +72,7 @@ export const STAGE_INFO: Record<
 
 /** 大学/研究生阶段子路径的显示名 */
 export const SUBPATH_TITLES: Record<string, string> = {
+  foundations: "数学基础",
   "linear-algebra": "线性代数",
   calculus: "微积分与分析",
   probability: "概率与随机",
@@ -79,4 +80,16 @@ export const SUBPATH_TITLES: Record<string, string> = {
   algebra: "代数",
   "geometry-topology": "几何与拓扑",
   stochastics: "随机过程",
+};
+
+/** 子路径在阶段页里的展示顺序（越小越靠前） */
+export const SUBPATH_ORDER: Record<string, number> = {
+  foundations: 0,
+  "linear-algebra": 1,
+  calculus: 2,
+  probability: 3,
+  analysis: 1,
+  algebra: 2,
+  "geometry-topology": 3,
+  stochastics: 4,
 };

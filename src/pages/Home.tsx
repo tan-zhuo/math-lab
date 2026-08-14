@@ -43,14 +43,26 @@ export function Home() {
           不刷题、不背公式——通过<b>看见、拖动、试错</b>，让数学在手里长出感觉。
           所有进度保存在你的浏览器本地，无需注册。
         </p>
-        {lastMeta && (
+        <div className="mt-8 flex gap-3 justify-center flex-wrap">
+          {lastMeta && (
+            <Link
+              to={`/concept/${lastMeta.id}`}
+              className="px-6 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-medium transition-colors"
+            >
+              继续学习：{lastMeta.title} →
+            </Link>
+          )}
           <Link
-            to={`/concept/${lastMeta.id}`}
-            className="inline-block mt-8 px-6 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-medium transition-colors"
+            to="/path"
+            className="px-6 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 hover:border-indigo-400 font-medium transition-colors"
           >
-            继续学习：{lastMeta.title} →
+            {lastMeta ? "看学习阶梯" : "从第 1 级开始 →"}
           </Link>
-        )}
+        </div>
+        <p className="mt-4 text-sm text-zinc-500">
+          不知道从哪开始？「学习阶梯」把 {CONCEPTS.length} 个概念排成 1 到 10
+          级，一级只比上一级难一点点。
+        </p>
       </section>
 
       {/* 四大阶段 */}

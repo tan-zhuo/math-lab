@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { conceptById, conceptComponent, ORDERED } from "../content/registry";
+import { levelOf, plainOf } from "../content/ladder";
 import { useAppStore } from "../lib/store";
 import { STAGE_INFO, SUBPATH_TITLES, type MasteryLevel } from "../lib/types";
 
@@ -57,6 +58,7 @@ export function ConceptPage() {
 
   const Body = conceptComponent(meta);
   const stage = STAGE_INFO[meta.stage];
+  const plain = plainOf(meta.id);
   const idx = ORDERED.findIndex((c) => c.id === meta.id);
   const prev = idx > 0 ? ORDERED[idx - 1] : null;
   const next = idx < ORDERED.length - 1 ? ORDERED[idx + 1] : null;
@@ -93,10 +95,29 @@ export function ConceptPage() {
             {bookmarked ? "已收藏" : "收藏"}
           </button>
         </div>
-        <h1 className="text-3xl font-bold mb-3">{meta.title}</h1>
+        <div className="flex items-start gap-3">
+          <h1 className="text-3xl font-bold mb-3 flex-1">{meta.title}</h1>
+          <Link
+            to="/path"
+            title="在学习阶梯里的位置"
+            className="shrink-0 mt-1.5 text-xs px-2 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-indigo-500 transition-colors"
+          >
+            难度 {levelOf(meta.id)} / 10
+          </Link>
+        </div>
         <p className="text-lg text-indigo-600 dark:text-indigo-400 leading-relaxed">
           「{meta.essence}」
         </p>
+        {plain && (
+          <div className="mt-4 rounded-2xl border border-emerald-300/50 dark:border-emerald-500/25 bg-emerald-500/5 px-5 py-4">
+            <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1.5">
+              先用大白话说一遍
+            </p>
+            <p className="text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {plain}
+            </p>
+          </div>
+        )}
         {deps.length > 0 && (
           <p className="mt-3 text-sm text-zinc-500">
             建议先看：

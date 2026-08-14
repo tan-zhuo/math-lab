@@ -4,11 +4,13 @@ import { Home } from "./pages/Home";
 import { StagePage } from "./pages/StagePage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { LabPage } from "./pages/LabPage";
+import { LadderPage } from "./pages/LadderPage";
 import { ConceptPage } from "./components/ConceptPage";
 import { SearchDialog } from "./components/SearchDialog";
 import { useAppStore } from "./lib/store";
 
 const NAV = [
+  { to: "/path", label: "学习阶梯" },
   { to: "/primary", label: "小学" },
   { to: "/junior", label: "初中" },
   { to: "/senior", label: "高中" },
@@ -95,6 +97,7 @@ export default function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/path" element={<LadderPage />} />
           <Route path="/primary" element={<StagePage stage="primary" />} />
           <Route path="/junior" element={<StagePage stage="junior" />} />
           <Route path="/senior" element={<StagePage stage="senior" />} />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { conceptById, conceptsOfStage } from "../content/registry";
+import { levelOf, plainOf } from "../content/ladder";
 import { useAppStore } from "../lib/store";
 import {
   STAGE_INFO,
@@ -108,8 +109,11 @@ export function StagePage({ stage }: { stage?: Stage }) {
                       {badge.label}
                     </span>
                   </div>
+                  <p className="mt-1.5 text-xs text-zinc-400">
+                    难度 {levelOf(c.id)} / 10
+                  </p>
                   <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    {c.essence}
+                    {plainOf(c.id) ?? c.essence}
                   </p>
                   {deps.length > 0 && (
                     <p className="mt-3 text-xs text-zinc-500">
