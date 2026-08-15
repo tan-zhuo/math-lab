@@ -3,13 +3,23 @@ import type { ReactNode } from "react";
 /** 难度 1-5，★ 数 */
 export type Difficulty = 1 | 2 | 3 | 4 | 5;
 
-/** 训练线 */
-export type Track = "undergrad" | "olympiad";
+/** 训练线。顺序即页面上筛选按钮与题目列表的顺序，从易到难。 */
+export type Track = "primary" | "junior" | "undergrad" | "olympiad";
 
 export const TRACK_INFO: Record<
   Track,
   { title: string; subtitle: string; color: string }
 > = {
+  primary: {
+    title: "小学",
+    subtitle: "鸡兔同笼、植树问题、分数与面积：不用方程也能想明白",
+    color: "amber",
+  },
+  junior: {
+    title: "初中",
+    subtitle: "方程、函数、勾股、概率：从「算出来」走向「说清楚为什么」",
+    color: "emerald",
+  },
   undergrad: {
     title: "本科核心",
     subtitle: "数学分析与高等代数：数学系一二年级最吃题的地方",
@@ -21,6 +31,14 @@ export const TRACK_INFO: Record<
     color: "orange",
   },
 };
+
+/**
+ * 难度星级是**相对同一条训练线**而言的：
+ * 小学线的 ★★★★ 指「小学范围里偏难」，不等于本科线的 ★★★★。
+ * 跨线比较难度没有意义，页面上要把这句话讲清楚。
+ */
+export const DIFFICULTY_NOTE =
+  "难度星级是相对同一条训练线而言的：小学线的 ★★★★ 指「在小学范围里偏难」，和本科线的 ★★★★ 不是一回事。";
 
 /**
  * 出处的可信度标注。这个字段是认真的：
@@ -60,8 +78,14 @@ export interface ProblemMeta {
   file: string;
 }
 
-/** 扩展思维的四种类型 */
-export type ExtensionKind = "多解" | "变式" | "推广" | "反问" | "陷阱";
+/** 扩展思维的类型 */
+export type ExtensionKind =
+  | "多解"
+  | "变式"
+  | "推广"
+  | "反问"
+  | "陷阱"
+  | "关键直觉";
 
 export interface Extension {
   kind: ExtensionKind;

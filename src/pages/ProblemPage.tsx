@@ -8,12 +8,15 @@ import {
 import { conceptById } from "../content/registry";
 import { useAppStore } from "../lib/store";
 import {
+  DIFFICULTY_NOTE,
   OUTCOME_INFO,
+  TRACK_INFO,
   TRUST_LABEL,
   rubricTotal,
   type Extension,
   type Outcome,
   type ProblemBody,
+  type Track,
 } from "../lib/problems";
 import { SourceBadge, Stars } from "../components/problem/bits";
 
@@ -26,6 +29,7 @@ const EXT_CLS: Record<Extension["kind"], string> = {
   推广: "border-emerald-400/50 bg-emerald-500/5",
   反问: "border-amber-400/50 bg-amber-500/5",
   陷阱: "border-rose-400/50 bg-rose-500/5",
+  关键直觉: "border-indigo-400/50 bg-indigo-500/5",
 };
 
 const EXT_TAG_CLS: Record<Extension["kind"], string> = {
@@ -34,6 +38,33 @@ const EXT_TAG_CLS: Record<Extension["kind"], string> = {
   推广: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
   反问: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
   陷阱: "bg-rose-500/15 text-rose-700 dark:text-rose-400",
+  关键直觉: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-400",
+};
+
+/** 「先自己写」这一段的文案按训练线换口吻——不能对小学生说「数学专业的训练」。 */
+const DRAFT_COPY: Record<Track, string> = {
+  primary:
+    "先别翻答案，在这里写写看。哪怕只写「我想先画个图」「我打算先假设全是鸡」，也算想过了。想错了完全没关系，下面的提示会一层一层给你。",
+  junior:
+    "先自己动笔。写下你打算怎么设未知数、打算用哪个公式、或者卡在哪一步——想清楚「我要往哪走」比直接看答案有用得多。下面的解答分三层，慢慢来。",
+  undergrad:
+    "数学专业的训练在笔尖上，不在眼睛上。哪怕只写下「我打算反证」「我想构造一个……」，也比直接翻答案强得多——下面的解答会一层一层给，先把你想到的写在这里。",
+  olympiad:
+    "竞赛题的价值全在「自己撞墙」的那半小时。先写下你试过的方向、失败的构造、注意到的特殊情形——这些草稿比最后的解答更值钱。",
+};
+
+const PLACEHOLDER: Record<Track, string> = {
+  primary: "在这里写你的想法、算式，或者画图的思路……",
+  junior: "在这里写你的解题过程：怎么设、怎么列式、卡在哪……",
+  undergrad: "在这里写你的解答思路、构造、反例、卡住的地方……",
+  olympiad: "在这里写你试过的方向、构造、特殊情形、卡住的地方……",
+};
+
+const NUDGE: Record<Track, string> = {
+  primary: "上面还一个字都没写呢。先自己想一想，想不出来再往下点。",
+  junior: "上面一个字都还没写。先动笔试试，哪怕只写出第一步。",
+  undergrad: "上面一个字都还没写。真的想过了吗？想过了就往下点。",
+  olympiad: "上面一个字都还没写。竞赛题直接看解答，等于没做。",
 };
 
 export function ProblemPage() {
@@ -138,6 +169,10 @@ export function ProblemPage() {
       </div>
 
       <p className="mt-2 text-xs text-zinc-500">
+        {TRACK_INFO[meta.track].title}线 · {DIFFICULTY_NOTE}
+      </p>
+
+      <p className="mt-1 text-xs text-zinc-500">
         出处可信度：{TRUST_LABEL[meta.source.trust]}
         {meta.source.trust !== "classic" &&
           "。题面为标准表述的中文重写，正式引用请对照原卷。"}
@@ -167,16 +202,13 @@ export function ProblemPage() {
                 自动保存在本地浏览器 · {draft.length} 字
               </span>
             </div>
-            <p className="text-sm text-zinc-500 mb-3">
-              数学专业的训练在笔尖上，不在眼睛上。哪怕只写下「我打算反证」「我想构造一个……」，
-              也比直接翻答案强得多——下面的解答会一层一层给，先把你想到的写在这里。
-            </p>
+            <p className="text-sm text-zinc-500 mb-3">{DRAFT_COPY[meta.track]}</p>
             <textarea
               value={draft}
               onChange={(e) => setDraft(meta.id, e.target.value)}
               rows={8}
               spellCheck={false}
-              placeholder="在这里写你的解答思路、构造、反例、卡住的地方……"
+              placeholder={PLACEHOLDER[meta.track]}
               className="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-transparent p-4 text-sm leading-relaxed font-mono resize-y focus:outline-none focus:border-indigo-400 transition-colors"
             />
           </section>
@@ -187,7 +219,7 @@ export function ProblemPage() {
 
             {!hasDraft && layer === 0 && (
               <p className="text-sm text-amber-700 dark:text-amber-400 mb-3">
-                上面一个字都还没写。真的想过了吗？想过了就往下点。
+                {NUDGE[meta.track]}
               </p>
             )}
 

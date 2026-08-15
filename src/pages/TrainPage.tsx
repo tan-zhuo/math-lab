@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { PROBLEMS, SUBJECTS } from "../content/problems";
 import { useAppStore } from "../lib/store";
 import {
+  DIFFICULTY_NOTE,
   TRACK_INFO,
   inWrongBook,
   statusOfAttempt,
@@ -95,7 +96,8 @@ export function TrainPage() {
     <div className="max-w-4xl mx-auto px-4 pb-24 pt-10">
       <h1 className="text-3xl font-bold">训练</h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400 leading-relaxed">
-        理解了不等于会做。这里的每道题都要求你<b>先自己写</b>，
+        理解了不等于会做。从小学的鸡兔同笼到 IMO 压轴题，
+        这里的每道题都要求你<b>先自己写</b>，
         再一层一层解锁提示、骨架、完整解答，最后对着评分要点给自己打分。
         做完还有「一题多解 / 变式 / 推广 / 反问」，把一道题榨干。
       </p>
@@ -198,6 +200,7 @@ export function TrainPage() {
             ))}
           </div>
         </div>
+        <p className="text-xs text-zinc-500 pl-[3.75rem]">{DIFFICULTY_NOTE}</p>
       </div>
 
       {/* 列表 */}

@@ -163,7 +163,7 @@ export function Home() {
             <div>
               <h2 className="text-xl font-bold">训练：真题与扩展思维</h2>
               <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                理解了不等于会做。{PROBLEMS.length} 道数学系本科核心题与竞赛真题，
+                理解了不等于会做。{PROBLEMS.length} 道题，从小学的鸡兔同笼一路排到 IMO 压轴题，
                 每道都先要你<b>自己写</b>，再一层层解锁提示、骨架、完整解答，
                 最后对着评分要点自评——做完还有一题多解、变式、推广、反问。
               </p>
@@ -175,7 +175,7 @@ export function Home() {
           <p className="mt-3 text-xs text-zinc-500">
             {wrongCount > 0
               ? `错题本里有 ${wrongCount} 道等着重做`
-              : "数学分析 · 高等代数 · IMO 与 Putnam"}
+              : "小学 · 初中 · 数学分析 · 高等代数 · IMO 与 Putnam"}
           </p>
         </Link>
       </section>
