@@ -20,13 +20,29 @@ export const LEVELS: Record<string, number> = {
 
   // ── L2-L4 初中 ──
   "number-line": 2,
+  "lines-angles": 2,
+  "solid-views": 2,
   "letter-algebra": 3,
+  "polynomial-ops": 3,
   "equation-balance": 3,
   "geometric-transform": 3,
+  "triangle-congruence": 3,
+  "statistics-basics": 3,
   pythagorean: 3,
   "function-machine": 3,
+  factoring: 4,
+  "real-numbers": 4,
+  "linear-systems": 4,
+  inequalities: 4,
+  quadrilaterals: 4,
   "linear-function": 4,
+  "inverse-proportion": 4,
+  "rational-expressions": 4,
+  "quadratic-equations": 4,
   "quadratic-function": 4,
+  similarity: 4,
+  "right-triangle-trig": 4,
+  "circle-geometry": 4,
   "probability-tree": 4,
 
   // ── L4-L5 高中 ──
@@ -132,6 +148,39 @@ export const PLAIN: Record<string, string> = {
     "直角三角形的两条直角边上各画一个正方形，它们的面积加起来，正好等于斜边上那个正方形的面积。这就是 a²+b²=c²。",
   "probability-tree":
     "不用做实验也能算概率：把所有可能的结果一个不漏地摆出来，数一数你要的那种占了几份。",
+
+  "polynomial-ops":
+    "整式就是「带字母的算式」。它照样能加减乘除，只是同类项才能合并。其中两个公式要背到形成条件反射：(a+b)(a−b)=a²−b² 和 (a±b)²=a²±2ab+b²。",
+  factoring:
+    "展开是把 (x+2)(x+3) 拆成 x²+5x+6，因式分解就是倒着走回去。为什么要倒着走？因为「两个数相乘等于 0」只可能是其中一个为 0——这是解方程的唯一入口。",
+  "real-numbers":
+    "边长为 1 的正方形，对角线有多长？√2。这个数写不成任何分数，可它在数轴上有确切的一点。有理数之间原来全是洞，无理数把它们填满了。",
+  "rational-expressions":
+    "把分数里的数字换成字母，就是分式。规则一模一样：约分、通分、乘除。唯一的新麻烦是分母可能变成零——所以解完必须回头检查。",
+  "linear-systems":
+    "一个未知数需要一句话，两个未知数就需要两句话。解法叫消元：想办法让一个字母消失，问题就退回到你会做的那种。画出来就是两条直线相交的那一点。",
+  inequalities:
+    "方程问「哪个数正好符合」，不等式问「哪些数都符合」。答案不再是一个点，而是数轴上的一整段。唯一要小心的规矩：两边同乘或同除一个负数，不等号要掉头。",
+  "quadratic-equations":
+    "x²=4 有两个答案，2 和 −2。一元二次方程一般都有两个根，配方法、公式法、因式分解三条路都能到。而根号里那个 b²−4ac 还没开根就先告诉你：到底有没有根。",
+  "inverse-proportion":
+    "面积固定的长方形，长和宽此消彼长——这就是反比例。图像是两支弯曲的线，越靠近坐标轴越贴，但永远碰不到。",
+  "lines-angles":
+    "两条直线一交叉，四个角其实只有两种大小。再拿一条线去截两条平行线，就冒出同位角、内错角、同旁内角——它们是后面所有几何证明的第一批工具。",
+  "triangle-congruence":
+    "两个三角形一共有六个元素（三边三角）。神奇的是不用全部对上：只要边角边、角边角、边边边这几组之一成立，两个三角形就必定完全一样。",
+  quadrilaterals:
+    "平行四边形是根，加一个直角长成矩形，加一组邻边相等长成菱形，两个都加就是正方形。整章四边形其实是一条「不断加条件」的链。",
+  similarity:
+    "相似就是「形状一样但可以放大缩小」。对应角都相等，对应边成同一个比。最要命的一条：边放大 2 倍，面积会放大 4 倍。",
+  "right-triangle-trig":
+    "直角三角形只要知道一个锐角，形状就定死了，三条边的比值也就定死了。给这三个比值起名叫 sin、cos、tan，测高楼、量河宽就全靠它们。",
+  "circle-geometry":
+    "圆的定义只有一句：到定点距离相等的所有点。可就这一句话，能推出「垂直于弦的直径必平分弦」「同弧所对的圆周角是圆心角的一半」「切线垂直于半径」一整章定理。",
+  "solid-views":
+    "三视图是从正面、上面、左面给立体拍三张照片；展开图是把盒子沿棱剪开摊平。两种都是把三维压成二维的办法，也是造东西之前必须画的图。",
+  "statistics-basics":
+    "一堆数据太多看不过来，就用几个数代表它。平均数看整体水平，中位数不怕极端值捣乱，众数看什么最常见，方差看这堆数稳不稳。",
 
   // ── 高中 ──
   "combinatorics-counting":
