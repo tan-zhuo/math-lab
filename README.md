@@ -2,6 +2,8 @@
 
 > 随时打开就能玩的数学直觉实验室，从小学算术到线性代数与微积分，全部可交互。
 
+作者博客：[tanzhuo.xyz](https://tanzhuo.xyz) · 开源地址：[github.com/tan-zhuo/math-lab](https://github.com/tan-zhuo/math-lab)
+
 纯前端、无登录、离线可用。所有学习进度保存在浏览器本地（localStorage）。
 
 > 课程覆盖进度见 [CURRICULUM.md](CURRICULUM.md)：初中已按课标补齐，小学与高中仍在补。

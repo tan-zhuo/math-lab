@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ThemeSegmented } from "../components/ThemeControl";
+import { GithubIcon, GlobeIcon } from "../components/ui/icons";
 import { useAppStore } from "../lib/store";
 import { CONCEPTS } from "../content/registry";
 import { PROBLEMS } from "../content/problems";
@@ -109,6 +110,34 @@ export function SettingsPage() {
             清除浏览器缓存、换浏览器或换设备都会导致进度丢失。
             重要数据请用上面的「导出进度」备份。
           </p>
+        </div>
+
+        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 text-sm">
+          <h2 className="font-bold mb-2">关于</h2>
+          <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+            Math Lab 是一个开源的数学直觉实验室，从小学算术一路做到研究生课程，
+            全部内容可交互、无需注册。欢迎提 issue、纠错或贡献新的概念页。
+          </p>
+          <div className="flex gap-3 flex-wrap">
+            <a
+              href="https://tanzhuo.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-indigo-400 transition-colors"
+            >
+              <GlobeIcon className="w-4 h-4" />
+              作者博客 · tanzhuo.xyz
+            </a>
+            <a
+              href="https://github.com/tan-zhuo/math-lab"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-indigo-400 transition-colors"
+            >
+              <GithubIcon className="w-4 h-4" />
+              开源代码 · GitHub
+            </a>
+          </div>
         </div>
 
         <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 p-5 text-sm">

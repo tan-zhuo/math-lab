@@ -10,6 +10,7 @@ import { ProblemPage } from "./pages/ProblemPage";
 import { ConceptPage } from "./components/ConceptPage";
 import { SearchDialog } from "./components/SearchDialog";
 import { Header } from "./components/Header";
+import { GithubIcon, GlobeIcon } from "./components/ui/icons";
 import { useAppStore } from "./lib/store";
 
 export default function App() {
@@ -83,8 +84,28 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-zinc-200 dark:border-zinc-800 py-6 text-center text-xs text-zinc-500">
-        Math Lab · 数学直觉实验室 · 所有数据仅保存在本地浏览器
+      <footer className="border-t border-zinc-200 dark:border-zinc-800 py-8 text-center text-xs text-zinc-500">
+        <div className="flex items-center justify-center gap-5 flex-wrap mb-3">
+          <a
+            href="https://tanzhuo.xyz"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-indigo-500 transition-colors"
+          >
+            <GlobeIcon className="w-4 h-4" />
+            作者博客 tanzhuo.xyz
+          </a>
+          <a
+            href="https://github.com/tan-zhuo/math-lab"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 hover:text-indigo-500 transition-colors"
+          >
+            <GithubIcon className="w-4 h-4" />
+            开源代码 GitHub
+          </a>
+        </div>
+        <p>Math Lab · 数学直觉实验室 · 所有数据仅保存在本地浏览器</p>
       </footer>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
