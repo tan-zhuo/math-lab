@@ -2,10 +2,12 @@ import { useState } from "react";
 import { ThemeSegmented } from "../components/ThemeControl";
 import { useAppStore } from "../lib/store";
 import { CONCEPTS } from "../content/registry";
+import { PROBLEMS } from "../content/problems";
+import { inWrongBook, statusOfAttempt } from "../lib/problems";
 import { statusOf } from "../lib/types";
 
 export function SettingsPage() {
-  const { progress, bookmarks, resetProgress } = useAppStore();
+  const { progress, bookmarks, attempts, resetProgress } = useAppStore();
   const [confirming, setConfirming] = useState(false);
 
   const mastered = CONCEPTS.filter(
@@ -14,10 +16,17 @@ export function SettingsPage() {
   const started = CONCEPTS.filter(
     (c) => statusOf(progress[c.id]) !== "not-started"
   ).length;
+  const attempted = PROBLEMS.filter(
+    (p) => statusOfAttempt(attempts[p.id]) !== "todo"
+  ).length;
+  const solvedProblems = PROBLEMS.filter(
+    (p) => statusOfAttempt(attempts[p.id]) === "solved"
+  ).length;
+  const wrongBook = PROBLEMS.filter((p) => inWrongBook(attempts[p.id])).length;
 
   const exportData = () => {
     const blob = new Blob(
-      [JSON.stringify({ progress, bookmarks }, null, 2)],
+      [JSON.stringify({ progress, bookmarks, attempts }, null, 2)],
       { type: "application/json" }
     );
     const url = URL.createObjectURL(blob);
@@ -46,6 +55,13 @@ export function SettingsPage() {
           <p className="text-sm text-zinc-500 mt-1">
             共 {CONCEPTS.length} 个概念 · 已开始 {started} · 已掌握 {mastered} ·
             收藏 {bookmarks.length}
+          </p>
+          <p className="text-sm text-zinc-500 mt-1">
+            共 {PROBLEMS.length} 道题 · 已开始 {attempted} · 独立做出{" "}
+            {solvedProblems} · 错题本 {wrongBook}
+          </p>
+          <p className="text-xs text-zinc-500 mt-2">
+            导出的 JSON 里包含你为每道题写的解答草稿，换设备时可以留个底。
           </p>
           <div className="mt-4 flex gap-3 flex-wrap">
             <button
@@ -87,8 +103,9 @@ export function SettingsPage() {
         <div className="rounded-2xl border border-amber-300/50 dark:border-amber-500/30 bg-amber-500/5 p-5 text-sm leading-relaxed">
           <h2 className="font-bold mb-2">关于你的数据</h2>
           <p className="text-zinc-700 dark:text-zinc-300">
-            Math Lab 没有服务器，也不需要登录。所有学习进度、掌握标记和收藏
-            <b>仅保存在当前浏览器的本地存储（localStorage）中</b>。
+            Math Lab 没有服务器，也不需要登录。所有学习进度、掌握标记、收藏，
+            以及你在训练页写下的<b>全部解答草稿</b>，
+            <b>都仅保存在当前浏览器的本地存储（localStorage）中</b>。
             清除浏览器缓存、换浏览器或换设备都会导致进度丢失。
             重要数据请用上面的「导出进度」备份。
           </p>

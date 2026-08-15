@@ -5,6 +5,8 @@ import { StagePage } from "./pages/StagePage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { LabPage } from "./pages/LabPage";
 import { LadderPage } from "./pages/LadderPage";
+import { TrainPage } from "./pages/TrainPage";
+import { ProblemPage } from "./pages/ProblemPage";
 import { ConceptPage } from "./components/ConceptPage";
 import { SearchDialog } from "./components/SearchDialog";
 import { Header } from "./components/Header";
@@ -58,6 +60,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/path" element={<LadderPage />} />
+          <Route path="/train" element={<TrainPage />} />
+          <Route path="/train/:id" element={<ProblemPage />} />
           <Route path="/primary" element={<StagePage stage="primary" />} />
           <Route path="/junior" element={<StagePage stage="junior" />} />
           <Route path="/senior" element={<StagePage stage="senior" />} />

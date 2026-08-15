@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { CONCEPTS, conceptById, conceptsOfStage } from "../content/registry";
+import { PROBLEMS } from "../content/problems";
 import { useAppStore } from "../lib/store";
+import { inWrongBook, statusOfAttempt } from "../lib/problems";
 import { STAGE_INFO, statusOf, type Stage } from "../lib/types";
 
 const STAGES: Stage[] = [
@@ -28,6 +30,11 @@ export function Home() {
   const progress = useAppStore((s) => s.progress);
   const lastVisited = useAppStore((s) => s.lastVisited);
   const bookmarks = useAppStore((s) => s.bookmarks);
+  const attempts = useAppStore((s) => s.attempts);
+  const solved = PROBLEMS.filter(
+    (p) => statusOfAttempt(attempts[p.id]) === "solved"
+  ).length;
+  const wrongCount = PROBLEMS.filter((p) => inWrongBook(attempts[p.id])).length;
   const lastMeta = lastVisited ? conceptById.get(lastVisited) : null;
   const bookmarkedConcepts = bookmarks
     .map((id) => conceptById.get(id))
@@ -146,6 +153,33 @@ export function Home() {
         })}
       </section>
 
+      {/* 训练：真题 */}
+      <section className="mt-4">
+        <Link
+          to="/train"
+          className="block rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-gradient-to-br from-indigo-500/15 to-blue-500/5 hover:border-indigo-400 p-6 transition-colors"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-bold">训练：真题与扩展思维</h2>
+              <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                理解了不等于会做。{PROBLEMS.length} 道数学系本科核心题与竞赛真题，
+                每道都先要你<b>自己写</b>，再一层层解锁提示、骨架、完整解答，
+                最后对着评分要点自评——做完还有一题多解、变式、推广、反问。
+              </p>
+            </div>
+            <span className="text-sm font-mono text-zinc-500 shrink-0">
+              {solved}/{PROBLEMS.length}
+            </span>
+          </div>
+          <p className="mt-3 text-xs text-zinc-500">
+            {wrongCount > 0
+              ? `错题本里有 ${wrongCount} 道等着重做`
+              : "数学分析 · 高等代数 · IMO 与 Putnam"}
+          </p>
+        </Link>
+      </section>
+
       {/* 收藏的概念 */}
       {bookmarkedConcepts.length > 0 && (
         <section className="mt-12">
@@ -175,8 +209,8 @@ export function Home() {
             desc: "每个概念都有可以拖动的可视化。公式是最后一步，不是第一步。",
           },
           {
-            title: "从小学一路爬到大学",
-            desc: `${CONCEPTS.length} 个概念串成一条完整的直觉之路：数感 → 方程 → 函数 → 向量 → 微积分。`,
+            title: "读完就练，练完再想",
+            desc: `${CONCEPTS.length} 个概念建立直觉，${PROBLEMS.length} 道真题逼你动笔——每道题后面还有变式与推广。`,
           },
           {
             title: "无需注册，数据在本地",

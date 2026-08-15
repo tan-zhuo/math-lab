@@ -1,6 +1,8 @@
 import { Suspense, useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { conceptById, conceptComponent, ORDERED } from "../content/registry";
+import { problemsForConcept } from "../content/problems";
+import { ProblemCard } from "./problem/bits";
 import { levelOf, plainOf } from "../content/ladder";
 import { useAppStore } from "../lib/store";
 import { STAGE_INFO, SUBPATH_TITLES, type MasteryLevel } from "../lib/types";
@@ -153,6 +155,9 @@ export function ConceptPage() {
         </div>
       )}
 
+      {/* 相关真题 */}
+      <RelatedProblems conceptId={meta.id} />
+
       {/* 掌握标记 */}
       <div className="mt-12 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5">
         <p className="text-sm text-zinc-500 mb-3">
@@ -197,5 +202,32 @@ export function ConceptPage() {
         )}
       </nav>
     </article>
+  );
+}
+
+/** 概念页底部的「拿这个概念去做题」入口 */
+function RelatedProblems({ conceptId }: { conceptId: string }) {
+  const attempts = useAppStore((s) => s.attempts);
+  const list = problemsForConcept(conceptId);
+  if (list.length === 0) return null;
+  return (
+    <section className="mt-12">
+      <h2 className="text-xl font-bold mb-2 flex items-center gap-2.5">
+        <span
+          aria-hidden
+          className="inline-block w-1 h-5 rounded-full bg-indigo-500"
+        />
+        拿这个概念去做题
+      </h2>
+      <p className="text-sm text-zinc-500 mb-4">
+        理解了不等于会做。下面 {list.length} 道题要用到这一页的东西——
+        每道都要求你先自己写，再一层层解锁解答。
+      </p>
+      <div className="space-y-2.5">
+        {list.map((p) => (
+          <ProblemCard key={p.id} meta={p} attempt={attempts[p.id]} />
+        ))}
+      </div>
+    </section>
   );
 }

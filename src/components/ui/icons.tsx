@@ -94,3 +94,13 @@ export function StepsIcon(p: IconProps) {
     </Svg>
   );
 }
+
+export function TargetIcon(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="12" cy="12" r="1" />
+    </Svg>
+  );
+}

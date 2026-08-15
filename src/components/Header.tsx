@@ -7,6 +7,7 @@ import {
   SearchIcon,
   SettingsIcon,
   StepsIcon,
+  TargetIcon,
 } from "./ui/icons";
 
 /** 学段主线 */
@@ -68,6 +69,13 @@ export function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
             <span className="inline-flex items-center gap-1.5">
               <StepsIcon className="w-4 h-4" />
               学习阶梯
+            </span>
+          </NavLink>
+
+          <NavLink to="/train" className={linkCls}>
+            <span className="inline-flex items-center gap-1.5">
+              <TargetIcon className="w-4 h-4" />
+              训练
             </span>
           </NavLink>
 
@@ -164,6 +172,23 @@ export function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
                 <span className="font-medium">学习阶梯</span>
                 <span className="ml-auto text-xs text-zinc-500">
                   59 个概念排成 1-10 级
+                </span>
+              </NavLink>
+
+              <NavLink
+                to="/train"
+                className={({ isActive }) =>
+                  `flex items-center gap-2.5 px-4 py-3 rounded-xl border transition-colors ${
+                    isActive
+                      ? "border-indigo-400 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
+                      : "border-zinc-200 dark:border-zinc-800 hover:border-indigo-400"
+                  }`
+                }
+              >
+                <TargetIcon />
+                <span className="font-medium">训练</span>
+                <span className="ml-auto text-xs text-zinc-500">
+                  真题 · 自己写 · 自评
                 </span>
               </NavLink>
 
