@@ -87,6 +87,23 @@ npm run build    # 静态构建（输出 dist/，可部署到任意静态托管�
 npm run preview  # 预览构建产物
 ```
 
+## 流量监控（Vercel Web Analytics）
+
+已接入 `@vercel/analytics`，埋点代码在 `src/lib/analytics.tsx`，只在生产构建里加载。
+部署到 Vercel 后还需在 Dashboard 里手动开一次：
+项目 → **Analytics** → **Enable Web Analytics**，然后重新部署一次即可开始收数。
+
+两点实现上的说明：
+
+- 本站用 HashRouter，浏览器地址栏的 `pathname` 恒为 `/`，SDK 的自动埋点会把所有
+  访问算成同一个页面。所以显式传了 `route` / `path`（传 `route` 会自动关掉自动埋点），
+  由 `useLocation()` 的变化驱动上报。
+- `route` 是路由模板（如 `/concept/:id`），`path` 是真实路径（如 `/concept/fractions`），
+  后台按模板归并、按路径看明细。**新增路由时记得同步 `analytics.tsx` 里的 `ROUTE_PATTERNS`。**
+
+Service Worker 已放行 `/_vercel/*`，不缓存埋点脚本与上报接口。
+统计只是匿名的页面访问量，不涉及任何学习进度数据 —— 那些始终只在本地。
+
 ## 技术栈
 
 - Vite + React 19 + TypeScript

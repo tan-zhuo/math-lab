@@ -21,6 +21,9 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
 
+  // Vercel 流量监控（脚本与上报接口）：交给网络，不缓存也不离线兜底
+  if (url.pathname.startsWith("/_vercel/")) return;
+
   // 带 hash 的构建产物：缓存优先（内容不变，命中即离线可用）
   if (url.pathname.includes("/assets/")) {
     e.respondWith(

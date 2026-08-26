@@ -12,6 +12,7 @@ import { SearchDialog } from "./components/SearchDialog";
 import { Header } from "./components/Header";
 import { GithubIcon, GlobeIcon } from "./components/ui/icons";
 import { useAppStore } from "./lib/store";
+import { VercelAnalytics } from "./lib/analytics";
 
 export default function App() {
   const theme = useAppStore((s) => s.theme);
@@ -109,6 +110,9 @@ export default function App() {
       </footer>
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+
+      {/* 流量监控：只在生产构建里加载，本地开发不打点 */}
+      {import.meta.env.PROD && <VercelAnalytics />}
     </div>
   );
 }
